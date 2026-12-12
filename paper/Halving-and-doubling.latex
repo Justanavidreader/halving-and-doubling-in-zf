@@ -393,24 +393,24 @@ supported by \(s\) alone, since the two sides of the test translate
 together. When \(n=1\), pairing each marked point with its successor
 gives an oriented matching on \(X_*\).
 
-Suppose an injection \(2X_*\to X_*\) belongs to \(N\).
-Choose \(q\in G\) covering a support of its name and forcing the
-injection assertion over \(V[F]\). Let \(n\) be the level of \(q_S\).
-Choose \(i\in I_h\) with \(h\) above both \(n\) and the level of
-\(q_I\). Suppose a point over \(i\) in either copy maps to a point over \(j\ne i\). Take a common
-strengthening in \(G\) including \(i,j\) on the index side and
-forcing that edge. Restore its marker diagram to \(q_S\). This
-weaker condition still extends \(q\) and decides the edge by
-Lemma~\ref{decision}, since the point names require no markers.
+Suppose a name for an injection \(2X_*\to X_*\) is supported
+on a pair \(q\in G\). Let \(n\) be the level of \(q_S\) and
+choose \(i\in I_h\) above both levels of \(q\).
+If an input over \(i\) maps to an output over \(j\ne i\), take a
+product condition \((d,r)\) forcing both injectivity and this edge,
+with \(r\le q\).
 
-Rotation by \(2^n\) at \(i\) fixes all the generic data restricted
-to this last diagram pair. It fixes the function name since
-\(i\notin I(q)\), fixes the proposed output and changes the input. By symmetry and the
-restriction assertion of Lemma~\ref{decision}, the rotated edge
-is forced at the same \(F\), contradicting injectivity. Thus both
-copies of the fibre at \(i\) would inject into that same nonempty
-finite fibre. This proves \(\neg\DP\).
+Rotate by \(2^n\) at \(i\). At the same time fix the markers in
+\(q_S\) and move every other marker used by \(d,r\) to a fresh
+label of the same level. This motion fixes the function name and
+the output name, and changes the input. Yet the two conditions are
+compatible. Their index diagrams coincide, and their marker diagrams
+amalgamate over \(q_S\). On the common data the rotation reduces
+to zero, since the retained markers have level at most \(n\).
+The two forced edges therefore contradict injectivity.
 
+Thus both copies of the fibre at \(i\) would have to inject into
+that same nonempty finite fibre. This proves \(\neg\DP\).
 
 \section{Where can an element be named?}\label{ideals}
 
@@ -716,32 +716,25 @@ Choose in the ground a representative \(\I_0\) of each orbit of
 ideals under \(B_q\), and a cofinal sequence \((r_j)\) there of
 constant levels \(h,m\). For \(\I\) in this orbit consider all
 sequences \((\pi r_j)\) with \(\pi\in B_q\) and \(\pi\I_0=\I\).
-Only countably many occur up to eventual equality.
+For each placement \(\pi\) there are only countably many
+conditions in \(\I\) above \(\pi r_0\), by the minimal-level
+argument of Section~\ref{ideals}. Each is determined by its
+two root labels, since it is a subdiagram of \(\pi r_0\).
 
-Indeed fix one of them, \((t_j)\). Every other sequence has some
-term \(\pi r_j\) above \(t_0\) by cofinality. There are just
-countably many such conditions by the minimal-level argument of
-Section~\ref{ideals}. This term and its index \(j\) determine the
-entire subsequent sequence, since all later terms are at prescribed
-positions in \(r_j\) before relabelling.
-
-Let \(u_j,v_j\) be the labels at the two identity arrows of \(r_j\).
-For each \(\pi\) as above, consider
+Call \(\alpha<\omega_1\) suitable for \(\pi\) if the pairs of
+generic labels at these roots, restricted to \(\alpha\), still
+distinguish all these conditions. Such an \(\alpha\) exists by
+bounding countably many first differences. Allow \emph{any}
+suitable \(\alpha\). If \(u_j,v_j\) are the labels at the identity
+arrows of \(r_j\), record
 \begin{equation}\label{roots}
-       \bigl(a_{\pi u_j}\res\alpha,\ a_{\pi v_j}\res\alpha\bigr)_{j<\omega}
-                   \qquad(\alpha<\omega_1).
+         \alpha,\qquad
+         \bigl(a_{\pi u_j}\res\alpha,\ a_{\pi v_j}\res\alpha\bigr)_{j<\omega}.
 \end{equation}
-Different eventual classes of sequences have different pairs of
-root labels at all sufficiently late terms. In fact both sequences
-are eventually subdiagrams of \(t_0\), where the root labels determine
-the subdiagrams uniquely, and agreement at one term implies agreement
-thereafter. Since the \(a_u\) are distinct and there are countably
-many classes, some \(\alpha<\omega_1\) distinguishes the classes by
-\eqref{roots} modulo eventual equality. Take one sequence per class
-and bound the first distinguishing bits for all pairs at all terms
-where their roots differ. Use the \emph{least} such separating
-\(\alpha\). This choice is preserved by transport, since relabelling
-moves the generic labels with their indices.
+Two placements giving the same record agree on all sufficiently
+late diagrams. Indeed both sequences eventually lie above the
+first term of the first sequence, where the recorded roots
+determine the diagrams. Suitability is preserved by transport.
 
 \paragraph{Recording simultaneous rotations.}
 For a pair of local names \(\boldsymbol\sigma\) at \(r_j\), let
@@ -764,7 +757,7 @@ read the actual marker values
 \[
                    z_j=\bigl(f(\pi i,\pi v_j):i\in E_j\bigr).
 \]
-A code for the pair consists of \(\alpha\), the sequence \eqref{roots},
+A code for the pair consists of the record \eqref{roots}
 and the sequence \(([\boldsymbol\sigma_j,z_j])_{j<\omega}\).
 These are ground objects. Each vector and each countable initial
 segment of a label is ground by countable closure, and so is the
@@ -838,7 +831,10 @@ To check the forward implication, at a generic \(F'\) containing
 \(\gamma d\) apply the rule first at \(\gamma^{-1}F'\) and then
 transport. The reverse uses \(\gamma^{-1}\). The ground codes on
 the right are explicitly reindexed, since the action fixes check
-names. Thus \eqref{graph} is literally fixed by \(\G_q\), and its
+names. Here the tables are evaluated in the forcing extension.
+The ground list of names is fixed before the generic is introduced.
+For each positive edge test the truth lemma supplies its own
+witness in the first forcing. Thus \eqref{graph} is literally fixed by \(\G_q\), and its
 member names are hereditarily symmetric.
 
 For \(q\in G\) with \(X(q)\) infinite, the truth lemma gives every

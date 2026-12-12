@@ -19,8 +19,12 @@ symmetric model. Sections 5–7 explain how the construction does this
 while preserving enough rotations to prevent doubling the witness.
 
 The paper is a research manuscript. It has not undergone external peer
-review. Work on a Lean formalization is in progress. There is currently
-no claim of a machine-checked proof of the relative consistency theorem.
+review. The [Lean development and guide](lean/README.md) cover the diagram
+construction, the non-doubling witness and substantial parts of the
+universal argument. **The Lean proof is incomplete.** In particular,
+the [checked single-witness result](lean/Halving/CyclesExample.lean)
+and the [conditional theorem about universal halving](lean/Halving/Model.lean)
+have different hypotheses. See the guide before interpreting the build.
 
 ## Reading the research workflow
 

@@ -29,3 +29,12 @@ This is a curated record. It omits other prompts, private conversations,
 internal deliberations, histories of other projects, local PDF collections
 and the original checkout history. Public author names, citations and
 the public MathOverflow identifiers are retained for attribution.
+
+## Lean sources
+
+The [Lean guide](lean/README.md) maps the formal development to the paper
+and identifies its remaining hypotheses. The third-party [OpenAI source
+extract](lean/OAI/README.md) carries the upstream Apache-2.0 license.
+It is pinned to an upstream revision and includes one combined, trimmed
+file of general lemmas. The other project modules develop this paper's
+arguments. The Lean checks run locally with Lean and Mathlib 4.36.0.

@@ -1,0 +1,15 @@
+name = "halving"
+version = "0.1.0"
+defaultTargets = ["Halving"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Halving"
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.SetTheory.PartitionConsistency.**"]
