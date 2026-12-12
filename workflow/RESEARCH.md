@@ -6,8 +6,7 @@ Work in pure ZF. Write $mX=m\times X$. Universal **labelled halving** $P=P_2$ sa
 
 **Answer.** The implication fails relative to the consistency of ZF. The [symmetric model below](#a-symmetric-model-for-labelled-halving) gives
 $$
- \operatorname{Con}(\mathrm{ZF})\ \Longrightarrow\
- \operatorname{Con}(\mathrm{ZF}+\mathrm{CH}+P+\neg Q).
+\mathrm{Con}(\mathrm{ZF}) \Longrightarrow \mathrm{Con}(\mathrm{ZF}+\mathrm{CH}+P+\neg Q).
 $$
 In this model every infinite set has a labelled matching. On [one union of finite cyclic torsors](#the-set-that-cannot-double), even two disjoint self-embeddings are impossible. The model is built directly in pure set theory. The proof adapts the diagram method of [the Partition Principle preprint][PP26]. Its main additional steps are the [rotation stabilizer calculation](#rotation-actions-and-multiplicities) and the [simultaneous choice of equivariant matches](#assembling-a-supported-matching).
 

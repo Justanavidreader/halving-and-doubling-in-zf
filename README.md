@@ -9,8 +9,7 @@ The manuscript proposes a **negative answer**. Write $P$ for the first
 statement and $Q$ for the second. The proposed result is
 
 $$
-\operatorname{Con}(\mathsf{ZF}) \Longrightarrow
-\operatorname{Con}(\mathsf{ZF}+\mathsf{CH}+P+\neg Q).
+\mathrm{Con}(\mathrm{ZF}) \Longrightarrow \mathrm{Con}(\mathrm{ZF}+\mathrm{CH}+P+\neg Q).
 $$
 
 The witness is a union of finite cycles of unbounded power-of-two
