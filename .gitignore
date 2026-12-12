@@ -1,4 +1,4 @@
-lean/.lake/
+.lake/
 *.olean
 *.ilean
 *.aux

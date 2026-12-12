@@ -1,16 +1,13 @@
-# ZF cardinal halving programme
+# Shared research instructions
 
-The research question is [MathOverflow 516973](https://mathoverflow.net/q/516973).
-Work in ZF with arbitrary sets, without assuming choice or
-well-orderability. RESEARCH.md defines the universal halving and doubling
-principles and the proof-or-relative-consistency endpoint.
+Start with the user's assignment and the active project's
+[research files](README.md#project-files). The project's introduction
+sets out the question, permitted inputs and desired mathematical result.
 
-## Research inputs for this programme
+## Research inputs
 
-When adapting this handover to another problem, specify here which earlier
-mathematics the user wants to carry forward and where to find it. The ZF
-cardinal halving programme uses this checkout and newly consulted primary
-literature. Keep earlier projects' mathematical state, code, source
+Identify which earlier mathematics the user wants to carry forward and
+where to find it. Keep earlier projects' mathematical state, code, source
 judgments and strategy separate unless the user includes them in scope.
 
 Do not retrieve research reports, prompts, results, route judgments or agent
@@ -20,13 +17,13 @@ an explicitly requested repository operation. A local PDF library provides
 one source of literature. Search beyond it where useful and check
 load-bearing claims in primary sources.
 
-# Research instructions
+## Research instructions
 
 Reuse the current checkout unless the user requests another worktree.
 Before research, read the [launch instructions](research_handover/00_START_HERE.md)
 and follow the guidance for your role. Both the root and the orchestrator
 have a primary mathematical responsibility to create, combine and test
-methods for resolving the stated ZF implication.
+methods for resolving the stated problem.
 
 Form the question/strategy/literature/tactic map before substantive proof work
 and update it when evidence changes a dependency or choice. Do not seed it
@@ -48,7 +45,7 @@ not start with a known solution route. Extending a blocked attempt requires a ne
 mathematical input addressing its gap. Decide what a fallback result buys
 before polishing or auditing it. Continue productive attempts across checkpoints.
 
-# Documentation and commits
+## Documentation and commits
 
 Routine pruning and consolidation concern **current research state** in
 `RESEARCH.md` and auxiliary files holding current mathematical results,

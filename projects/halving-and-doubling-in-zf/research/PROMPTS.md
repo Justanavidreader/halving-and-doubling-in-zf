@@ -29,6 +29,6 @@ the original prompt.
 The prompts refer to an existing investigation. The [research excerpt](RESEARCH.md)
 is the resulting mathematical account, revised for exposition. It contains
 the proposed solution and should be withheld from a blind replication.
-The [standing protocol](research_handover/instruments/general_standing_protocol.md)
+The [standing protocol](../../../workflow/research_handover/instruments/general_standing_protocol.md)
 explains the rationale for trying different strategies and for reconsidering
 an approach when its central difficulty stays the same.

@@ -2,7 +2,7 @@
 
 This excerpt covers the sources cited in the paper. It records what was
 checked and what each source contributes. The article's argument is in
-the [manuscript](../../paper/Halving-and-doubling.pdf).
+the [manuscript](../paper/Halving-and-doubling.pdf).
 
 ## The question and the posted argument
 

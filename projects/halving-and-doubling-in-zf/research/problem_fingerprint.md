@@ -1,6 +1,6 @@
 # Cardinal halving in ZF
 
-Read the [current problem](../../RESEARCH.md#problem-and-endpoint).
+Read the [current problem](RESEARCH.md#problem-and-endpoint).
 The foundation is ZF. A set is infinite when it is not bijective with any
 natural number. Do not assume it is well-orderable or already known to
 contain a countably infinite subset.
@@ -42,5 +42,5 @@ assumptions explicit.
 - State the relative consistency base and any extra axioms. Distinguish
   source attribution, inspected theorem, verified application and new proof.
 
-The [standing protocol](general_standing_protocol.md) governs the reusable
+The [standing protocol](../../../workflow/research_handover/instruments/general_standing_protocol.md) governs the reusable
 research practice. It does not prescribe a model construction or proof route.

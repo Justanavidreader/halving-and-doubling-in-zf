@@ -5,8 +5,8 @@ Start with the role-specific [root brief](../ROOT_AGENT_BRIEF.md) or
 
 - The [standing protocol](general_standing_protocol.md) covers strategy,
   literature, construction, review and computation.
-- The [problem fingerprint](problem_fingerprint.md) sets the current
-  problem's scope and relevant mathematical checks.
+- The [project's problem fingerprint](../../README.md#project-files) sets the
+  scope and relevant mathematical checks.
 - [TOOLING.md](../TOOLING.md) covers access and verification limits.
 
 The [construction protocol](construction_protocol.md) and

@@ -3,9 +3,9 @@
 Shared by the orchestrator and research root in their separate Codex chats,
 and by the subagents of either. The [launch page](../00_START_HERE.md)
 identifies the roles. Follow [AGENTS.md](../../AGENTS.md) for programme
-scope, permitted inputs, continuity and commits. [RESEARCH.md](../../RESEARCH.md)
-holds current mathematics. Existing claims and source locators help avoid
-duplication. Check their applicability before relying on them.
+scope, permitted inputs, continuity and commits. The active project's
+[research account](../../README.md#project-files) holds current mathematics.
+Existing claims and source locators help avoid duplication. Check their applicability before relying on them.
 
 ## Questions, strategies and exploration
 
@@ -321,7 +321,7 @@ extraction is unreliable.
 
 For a wanted but unavailable source whose absence affects the mathematics
 or next decision, use the shared
-[source-access ledger](../source_access_ledger.md) to record the citation,
+[source-access ledger](../../README.md#project-files) to record the citation,
 statement sought, why it matters, access attempts and what was done instead.
 Update its entry when access or inspection changes. Keep the mathematical
 consequence beside the affected claim in the current account. Distinguish

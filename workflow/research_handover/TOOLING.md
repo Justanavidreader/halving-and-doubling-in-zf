@@ -67,7 +67,7 @@ passages actually read. Use `pdftotext` first when suitable. Inspect
 rendered pages or use OCR when extraction loses formulas or structure.
 Check load-bearing formulas against the original page.
 
-The shared [source-access ledger](source_access_ledger.md) records wanted
+The project's [source-access ledger](../README.md#project-files) records wanted
 sources, access limitations and their resolution across the orchestrator,
 root and subagents. Keep mathematical conclusions in the research account
 and let the question guide further reading. See the

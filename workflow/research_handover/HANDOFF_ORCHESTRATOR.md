@@ -11,8 +11,8 @@ Begin at the [research launch](00_START_HERE.md). After a context
 compaction or a long pause, reread the launch instructions, this brief
 and the [standing protocol](instruments/general_standing_protocol.md).
 Before drafting or reviewing, apply the launch page's reading rule to
-the [current account](../RESEARCH.md).
-Consult [TOOLING.md](TOOLING.md) and the [source-access ledger](source_access_ledger.md)
+the [project's research account](../README.md#project-files).
+Consult [TOOLING.md](TOOLING.md) and the project's `source_access_ledger.md`
 for available resources and outstanding source checks.
 
 ## Preparing the assignment
@@ -52,7 +52,7 @@ apply the same [model and effort guidance](ROOT_AGENT_BRIEF.md#delegation).
 Respect the agreed concurrency limits across your delegation tree.
 
 Carry the user's research guidance into each root assignment and handoff.
-Keep the agreed ZF endpoint in view.
+Keep the agreed mathematical objective in view.
 Give the root room to form its own judgment and to combine or redirect
 materially different approaches as evidence comes in. Invite every creative
 challenger to ask what makes the next step worthwhile given what is known

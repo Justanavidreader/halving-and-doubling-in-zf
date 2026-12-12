@@ -8,11 +8,11 @@ subagents and takes responsibility for the resulting argument. Either
 chat may use subagents for its own work.
 
 The user's assignment and [AGENTS.md](../AGENTS.md) set the scope and the
-terms for using earlier work. Read the [programme introduction](../START_HERE.md) and the
+terms for using earlier work. Read the [project introduction](../README.md#project-files) and the
 [shared standing protocol](instruments/general_standing_protocol.md).
 
 The orchestrator, research root and every delegate, including challengers
-and late joiners, read [RESEARCH.md](../RESEARCH.md) from beginning to end
+and late joiners, read the active project's `research/RESEARCH.md` from beginning to end
 before first working on the programme. At a handoff or resumed assignment,
 reread it in full only if its contents have changed since your own last
 full reading. A reading of the current version carries forward across

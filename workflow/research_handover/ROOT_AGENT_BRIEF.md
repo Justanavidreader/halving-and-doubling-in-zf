@@ -8,9 +8,9 @@ that connect different delegates' contributions. The user sets the
 programme's endpoint.
 
 Follow the [research launch](00_START_HERE.md). Before substantive work,
-read the [problem fingerprint](instruments/problem_fingerprint.md) for
+read the project's `problem_fingerprint.md` for
 the programme's mathematical scope and [TOOLING.md](TOOLING.md) for the
-available tools. Resume from the current [research account](../RESEARCH.md)
+available tools. Resume from the current [research account](../README.md#project-files)
 when a new chat or checkpoint begins.
 
 ## Delegation
@@ -18,7 +18,7 @@ when a new chat or checkpoint begins.
 Give each research delegate the programme's checkout path, the
 [launch instructions](00_START_HERE.md), and a question with enough
 mathematical context to begin. Point to the relevant part of the current
-account and to any pertinent tool or [source-access information](source_access_ledger.md).
+account, relevant tools and any pertinent entries in `source_access_ledger.md`.
 A defined proof obligation deserves a precise statement. An exploratory
 assignment can leave its best formulation and outcome open. Coordinate
 overlapping investigations and account edits. Share corrections early
