@@ -62,7 +62,7 @@ $$
 
 Rotations send point names to those indexed by $k+g_i$. The whole set and the cycle successor have invariant names. A fixed $s\in S_1$ gives a halving by matching points with $k\bmod2=f(i,s)$ to their successors.
 
-For an injection $2X_*\to X_*$ choose $q$ covering a support, let $n$ be the level of $q_S$ and choose $i$ above both levels of $q$. If an input at $i$ hits $j\ne i$, take a product condition $(d,r)$ forcing injectivity and this edge with $r\le q$. Rotate by $2^n$ at $i$, fixing the markers in $q_S$ and moving every other marker used by $d,r$ to a fresh place. The function and output names are fixed, and the input moves. The index diagrams coincide and the marker diagrams amalgamate over $q_S$. The rotation reduces to zero on every common entry. Thus compatible conditions force conflicting edges. Both copies of a nonempty finite cycle would have to inject into it.
+For an injection $2X_{\ast}\to X_{\ast}$ choose $q$ covering a support, let $n$ be the level of $q_S$ and choose $i$ above both levels of $q$. If an input at $i$ hits $j\ne i$, take a product condition $(d,r)$ forcing injectivity and this edge with $r\le q$. Rotate by $2^n$ at $i$, fixing the markers in $q_S$ and moving every other marker used by $d,r$ to a fresh place. The function and output names are fixed, and the input moves. The index diagrams coincide and the marker diagrams amalgamate over $q_S$. The rotation reduces to zero on every common entry. Thus compatible conditions force conflicting edges. Both copies of a nonempty finite cycle would have to inject into it.
 
 For a single sequence of injective self-maps this holds on every sufficiently high cycle with one common bound. The bit flips from a tower have infinitely many distinct images of each point, so no tower exists. A trisection would give a permutation in cycles of length three, impossible on a cycle of size $2^h$.
 
@@ -102,7 +102,7 @@ If $X$ is infinite, take $p,q\in G$ with $X(q)$ infinite. If initially $X(q)$ is
 
 ### Assembling a supported matching
 
-The subgroup fixing $D_q$ with rotations zero on $L$ transports local classes from $F$ to $\gamma F$ by $[\sigma]_r\mapsto[\gamma\sigma]_{\gamma r}$. We need well-orders of the diagonal $K$-orbits of **pairs** in $X_{\mathcal I}$ preserved by transport. These also order the orbits of points via $(x,x)$.
+The subgroup fixing $D_q$ with rotations zero on $L$ transports local classes from $F$ to $\gamma F$ by $`[\sigma]_r\mapsto[\gamma\sigma]_{\gamma r}`$. We need well-orders of the diagonal $K$-orbits of **pairs** in $X_{\mathcal I}$ preserved by transport. These also order the orbits of points via $(x,x)$.
 
 Choose a ground representative ideal and cofinal sequence $(r_j)$ of minimum levels for each orbit of ideals under permutations fixing $D_q$. At a target ideal consider all transported sequences $(\pi r_j)$ from this representative. For each placement choose any $\alpha<\omega_1$ such that the pairs of generic root labels, truncated to $\alpha$, distinguish all conditions of the ideal above $\pi r_0$. These are countably many, with roots determining each subdiagram there. Record $\alpha$ and, for the two labels $u_j,v_j$ at the identities of $r_j$,
 
