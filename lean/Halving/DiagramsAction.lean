@@ -22,7 +22,8 @@ universe u
 variable {I J : Type u} {h : I → ℕ} {t : J → ℕ} {C : Levels.{u}}
 
 /-- The bound on the number of positions in one diagram. -/
-def SmallArrows (C : Levels.{u}) : Prop := ∀ k, #(C.Arrow k) ≤ ℵ₁
+def SmallArrows (C : Levels.{u}) (bound : Cardinal.{u} := ℵ₁) : Prop :=
+  ∀ k, #(C.Arrow k) ≤ bound
 
 namespace Diagram
 
@@ -114,7 +115,7 @@ theorem labels_move (r : C.Condition h) : labels (rename C π hp r) = π '' labe
   | top => simp
   | coe r => exact Set.range_comp π r.lab
 
-theorem small (sm : C.SmallArrows) (r : C.Condition h) : #(labels r) ≤ ℵ₁ := by
+theorem small (sm : C.SmallArrows 𝔠) (r : C.Condition h) : #(labels r) ≤ 𝔠 := by
   induction r using WithTop.recTopCoe with
   | top => simp
   | coe r => exact Cardinal.mk_range_le.trans (sm r.level)
@@ -152,11 +153,11 @@ theorem labels_anti : Antitone (C.labels (h := h) (t := t)) :=
   fun _ _ a => Set.union_subset_union (Set.image_mono (Condition.labels_anti a.1))
     (Set.image_mono (Condition.labels_anti a.2))
 
-theorem labels_small (sm : C.SmallArrows) (r : C.Pair h t) : #(C.labels r) ≤ ℵ₁ := by
+theorem labels_small (sm : C.SmallArrows 𝔠) (r : C.Pair h t) : #(C.labels r) ≤ 𝔠 := by
   apply (Cardinal.mk_union_le _ _).trans
   exact (add_le_add (Cardinal.mk_image_le.trans (Condition.small sm r.1))
     (Cardinal.mk_image_le.trans (Condition.small sm r.2))).trans
-    (Cardinal.add_eq_self (Cardinal.aleph0_le_aleph 1)).le
+    (Cardinal.add_eq_self Cardinal.aleph0_le_continuum).le
 
 theorem labels_bounded (r : C.Pair h t) : ∃ n, ∀ x ∈ C.labels r, level h t x ≤ n := by
   obtain ⟨a, ha⟩ := Condition.bounded r.1

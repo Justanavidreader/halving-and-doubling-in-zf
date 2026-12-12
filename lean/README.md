@@ -1,8 +1,24 @@
 # Lean development
 
-**Status: partial formalization.** The main consistency theorem for universal
-halving is open in this development. The manuscript and the Lean library
-have different scopes.
+**Lean checks the separation asked on MathOverflow.** The endpoint in
+[Separation.lean](Halving/Separation.lean) is
+
+```lean
+Halving.Model.separation : OAI.PartitionConsistency.Consistent Halving.separationTheory
+```
+
+There are no hypotheses in this signature. Read the definitions of
+[the sentences](Halving/Language.lean),
+[the ZF axiom schemes](OAI/SetTheory/PartitionConsistency/Logic/SetLanguage.lean)
+and [syntactic consistency](OAI/SetTheory/PartitionConsistency/Logic/Proofs.lean).
+The theory is ZF with universal halving and failure of universal doubling.
+The additional CH conclusion in the paper is a separate statement.
+
+The metatheory here is Lean with its usual axioms. The theorem excludes
+finite derivations of contradiction in the indicated first-order calculus.
+The manuscript separately gives the relative consistency argument from
+the consistency of ZF. In particular the Lean result should not be read as
+a proof in ZF of its own consistency.
 
 ## Build and check
 
@@ -43,30 +59,42 @@ of the argument to check and the main inputs it uses.
 | §7, Lemma 7, (6)–(7) | [Pair codes](Halving/CodesPairs.lean), [individual certificates](Halving/CodesSeal.lean), [fixed ideal](Halving/CodesRow.lean) | The same rotation must act on both names. A condition can certify the countably many readings used for a particular pair. |
 | §7.1 | [Pointwise selection](Halving/OrbitsEdge.lean), [pairing under forcing](Halving/BooleanPairing.lean), [lifting to names](Halving/ConditionEdges.lean) | The second version uses a well-ordered greedy matching and inserts a remaining point into a countable sequence of edges. It avoids choosing an entire enumeration in advance. |
 | §7.2, (8) | [Collecting edges](Halving/Graph.lean), [condition tests](Halving/ConditionAssembly.lean) | Verify that coverage, uniqueness and covariance of local edges suffice for an actual hereditarily symmetric graph. |
-| §8 | [Model](Halving/Model.lean), [consistency](Halving/Consistency.lean) | The product forces ZF and failure of doubling. The consistency theorem for the separation still has the local coverage hypothesis. |
+| §8 | [Model](Halving/Model.lean), [consistency](Halving/Consistency.lean) | [Separation](Halving/Separation.lean) supplies the coverage hypothesis of the consistency theorem and proves both assertions for this product. |
 
-## Two different scopes
+## Following the main proof
 
-[CyclesExample](Halving/CyclesExample.lean) proves
-`Halving.Cycles.Example.consistent_oneWitness` with no additional hypotheses.
-It gives the syntactic consistency of ZF plus the existence of **one**
-infinite set with an oriented matching and no two disjoint self-embeddings.
-It uses a simpler auxiliary diagram order.
+Start at the end in [Separation](Halving/Separation.lean).
+It applies the symmetric-model soundness theorem to a single product
+which forces all the ZF axioms and both additional sentences. The
+[model](Halving/Model.lean) uses the continuum-sized diagram construction.
+There is no need to assume CH in Lean. The positions have levels starting
+at zero, so the construction permits extra singleton cycles there.
+The obstruction works on arbitrarily high positive levels.
 
-[Model](Halving/Model.lean) uses the two-coordinate diagram order.
-`Halving.Model.product_with_negative` works under an ambient CH hypothesis.
-This version permits an extra level zero with singleton cycles. The negative
-argument only uses arbitrarily high positive levels. The single-witness
-example uses positive levels throughout, as in §4 of the paper.
+For universal halving, [Universal](Halving/Universal.lean) calls
+[the actual copy construction](Halving/CopyLayoutPrepared.lean)
+and [transport between arbitrary chosen positions](Halving/ConditionAssemblyPrepared.lean).
+[Prepared](Halving/Prepared.lean) implements the selection of the two
+successive supports in (1). [ConditionEnlarge](Halving/ConditionEnlarge.lean)
+and [ConditionRich](Halving/ConditionRich.lean) use arbitrarily large finite
+packets instead of selecting a single infinite list at the root.
+[ConditionAssemblyCharts](Halving/ConditionAssemblyCharts.lean)
+converts individual edge decisions into a coherent rule over all ideals.
 
-## What is left
+The graph tests in §7.2 are expressed directly at forcing conditions.
+[ConditionCodes](Halving/ConditionCodes.lean) chooses a least possible
+code by strengthening. [ConditionEdges](Halving/ConditionEdges.lean)
+requires even finite multiplicity only on the cone being used.
+[ConditionParityStep](Halving/ConditionParityStep.lean) proves this
+for proper ideals from [the two copy tests](Halving/CopyCert.lean)
+and the action on old-marker names. [ConditionEdgesTransport](Halving/ConditionEdgesTransport.lean)
+makes the choice commute with relabellings.
 
-The main open step is to produce coherent local edges densely below
-**every** infinite name in the full two-diagram system. This includes
-the link between the diagram construction, the coding and copying
-arguments and the decisions in the first forcing factor. The hypothesis
-`CoveredTables` in `Halving.Model.Diagrams.consistent_of_tables` records
-the required input. This is the direct condition-level argument.
+## Two useful comparisons
+
+[CyclesExample](Halving/CyclesExample.lean) gives a shorter development
+for a single matched set without two disjoint self-embeddings. It uses a
+simpler diagram order. The universal theorem uses the full product.
 
 [Reduction](Halving/Reduction.lean) retains a discarded approach for
 comparison. Its `HasOrbitFamilies` premise is **false for the intended
@@ -78,7 +106,5 @@ In the paper the names are already in the ground before the generic is
 introduced. In the direct Lean approach the tests are indexed by forcing
 conditions.
 
-The first-order separation target in this library omits CH. Preservation
-of CH in the paper has not been formalized. The use of classical choice
-in Lean is in the ambient mathematics, not an extra choice axiom among
-the internal ZF sentences.
+Classical choice is used in the ambient mathematics. It does not occur
+among the internal axioms of the first-order theory.

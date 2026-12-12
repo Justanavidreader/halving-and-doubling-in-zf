@@ -132,7 +132,7 @@ theorem fixedR {X : Set (I ⊕ S)} {g : Motion h t} (hg : g ∈ Fix h t X)
 variable [PartialOrder D] (d : Motion h t →* (D ≃o D))
 
 theorem openTrigger (p : SumData h t B) (r : D) (X : Set (I ⊕ S))
-    (hx : #X ≤ ℵ₁) (hb : ∃ n, ∀ x ∈ X, level h t x ≤ n)
+    (hx : #X ≤ 𝔠) (hb : ∃ n, ∀ x ∈ X, level h t x ≤ n)
     (hd : ∀ g : Motion h t, (∀ l ∈ X, g.labels l = l) → d g r = r) :
     OpenCondition (system (Motion.sumProductAction B d)) (cut (endpts I S B) X p, r) := by
   let L := active (cut (endpts I S B) X p)

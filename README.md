@@ -19,12 +19,12 @@ symmetric model. Sections 5–7 explain how the construction does this
 while preserving enough rotations to prevent doubling the witness.
 
 The paper is a research manuscript. It has not undergone external peer
-review. The [Lean development and guide](lean/README.md) cover the diagram
-construction, the non-doubling witness and substantial parts of the
-universal argument. **The Lean proof is incomplete.** In particular,
-the [checked single-witness result](lean/Halving/CyclesExample.lean)
-and the [conditional theorem about universal halving](lean/Halving/Model.lean)
-have different hypotheses. See the guide before interpreting the build.
+review. The [Lean proof of the separation](lean/Halving/Separation.lean)
+checks syntactic consistency of ZF with universal halving and failure
+of universal doubling. Its final declaration assumes neither CH nor
+the existence of matching tables. The paper's additional conclusion
+about CH inside the model is separate. See the [paper-to-Lean guide](lean/README.md)
+for the exact statements, their interpretation and build instructions.
 
 ## Reading the research workflow
 

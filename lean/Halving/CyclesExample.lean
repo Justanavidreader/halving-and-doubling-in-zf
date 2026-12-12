@@ -32,7 +32,7 @@ variable {I J : Type u} {h : I → ℕ} {t : J → ℕ}
 /-- An auxiliary marker diagram, sufficient for the negative argument. -/
 @[ext] structure Diagram (t : J → ℕ) where
   labels : Set J
-  small : #labels ≤ ℵ₁
+  small : #labels ≤ 𝔠
   bounded : ∃ n, ∀ s ∈ labels, t s ≤ n
 
 namespace Diagram
@@ -95,7 +95,7 @@ end Diagram
 end Geometry
 
 /-- The two sorts of labels are disjoint copies of the same pools. -/
-abbrev Pool : Type := (ℵ_ 2).out
+abbrev Pool : Type := (Order.succ 𝔠).out
 abbrev Label := ℕ × Pool
 abbrev Bit : Type := (ℵ₁).out
 
@@ -106,19 +106,18 @@ theorem large : LargeLevels height := by
   let f : Pool → {y : Label // height y = height x} := fun p => ⟨(x.1, p), rfl⟩
   have hf : Function.Injective f := fun _ _ e =>
     congrArg (fun i : {y : Label // height y = height x} => i.val.2) e
-  have he : ℵ₁ < #Pool := by rw [Cardinal.mk_out]; simp
+  have he : 𝔠 < #Pool := by rw [Cardinal.mk_out]; exact Order.lt_succ _
   exact he.trans_le (Cardinal.mk_le_of_injective hf)
 
 theorem many (i : Label) : ¬Set.Countable {s | height s = height i} := by
   intro hc
   exact (large i).not_ge
-    ((Cardinal.mk_le_aleph0_iff.mpr hc).trans Cardinal.aleph0_lt_aleph_one.le)
+    ((Cardinal.mk_le_aleph0_iff.mpr hc).trans Cardinal.aleph0_le_continuum)
 
 private theorem pool_nonempty : Nonempty Pool := by
   apply Cardinal.mk_ne_zero_iff.mp
   rw [Cardinal.mk_out]
-  exact ((Cardinal.aleph0_lt_aleph.mpr (by simp : (0 : Ordinal.{0}) < 2)).trans'
-    Cardinal.aleph0_pos).ne'
+  exact (Cardinal.continuum_pos.trans_le (Order.le_succ _)).ne'
 
 def marker : Label := (0, Classical.choice pool_nonempty)
 

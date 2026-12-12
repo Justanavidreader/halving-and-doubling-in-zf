@@ -104,7 +104,7 @@ theorem MarkerGeometry.rotationTest (G : MarkerGeometry d)
   have hu := hA.union hA'
   obtain ⟨m,hm⟩ := hu.bounded
   let M : Set J := Sum.inr ⁻¹' (A ∪ A')
-  have hM : #M ≤ ℵ₁ :=
+  have hM : #M ≤ 𝔠 :=
     (Cardinal.mk_preimage_of_injective _ _ Sum.inr_injective).trans hu.small
   obtain ⟨q,hq,ha⟩ := G.cover M hM ⟨m,fun s hs => hm _ hs⟩ a.2
   obtain ⟨k,hk⟩ := G.bounded q
@@ -113,9 +113,9 @@ theorem MarkerGeometry.rotationTest (G : MarkerGeometry d)
   refine ⟨(a.1,q),⟨le_rfl,hq⟩,i,n,hi,?_⟩
   intro b x y _ p hp edge
   let V := G.labels q ∪ (G.labels p.2 ∪ usesMarkers (e p.1))
-  have hv : #V ≤ ℵ₁ := Locality.small_union (G.small q) (Locality.small_union
+  have hv : #V ≤ 𝔠 := Locality.small_union (G.small q) (Locality.small_union
     (G.small p.2) ((Cardinal.mk_le_aleph0_iff.mpr (countMarkers _)).trans
-      (Cardinal.aleph0_le_aleph 1)))
+      Cardinal.aleph0_le_continuum))
   obtain ⟨π,hπ,fix,_,off⟩ := placePool t large id Function.injective_id
     (show G.labels q ⊆ V from Set.subset_union_left)
     (show G.labels q ⊆ V from Set.subset_union_left) hv hv 1 1

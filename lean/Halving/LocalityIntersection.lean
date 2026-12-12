@@ -41,7 +41,7 @@ motions are compatible on the original overlap. -/
 theorem extend_pair (h : Meets G.labels r s t) (hvs : v ≤ s) (hvt : v ≤ t)
     (ha : a ∈ G.root r) (hl : l ∈ G.root r)
     (hs : p.2 ≤ G.onD a s) (ht : G.labels (G.onD l t) ∩ G.used p ⊆ G.labels r)
-    {Y : Set L} (hy : #Y ≤ ℵ₁) :
+    {Y : Set L} (hy : #Y ≤ 𝔠) :
     ∃ k : Γ, a⁻¹ * k ∈ G.root s ∧ l⁻¹ * k ∈ G.root t ∧
       G.labels (G.onD k v) ∩ Y ⊆ G.labels (G.onD a s) ∪ G.labels (G.onD l t) := by
   have ov : G.labels (G.onD a s) ∩ G.labels (G.onD l t) ⊆ G.labels r :=

@@ -60,7 +60,7 @@ theorem bounded : ∀ x ∈ C.labels z.p, level h t x ≤ z.n := by
 
 end Step
 
-private theorem extend_drop (sm : C.SmallArrows) (pool : Supplies h)
+private theorem extend_drop (sm : C.SmallArrows 𝔠) (pool : Supplies h)
     (e : ∀ k, C.Hom (k+1) k) (r : C.Diagram h) (n : ℕ) (hr : r.level = n) :
     ∃ f : C.Arrow (n+1) → I, ∃ (inj : Function.Injective f) (grade : ∀ x, h (f x) = x.dst),
       (Diagram.mk (n+1) f inj grade).sub ⟨n, e n⟩ = r := by
@@ -69,9 +69,9 @@ private theorem extend_drop (sm : C.SmallArrows) (pool : Supplies h)
 
 /-- Two consecutive conditions, simultaneously available below any
 given starting condition and covering the specified small support. -/
-theorem step_dense (sm : C.SmallArrows) (many : C.ManyArrows) (m : C.HasMergers)
+theorem step_dense (sm : C.SmallArrows 𝔠) (many : C.ManyArrows 𝔠) (m : C.HasMergers)
     (hi : Supplies h) (hs : Supplies t) (e : ∀ k, C.Hom (k+1) k)
-    (A : Set (I ⊕ J)) (ha : #A ≤ ℵ₁) (bound : ∃ n, ∀ x ∈ A, level h t x ≤ n)
+    (A : Set (I ⊕ J)) (ha : #A ≤ 𝔠) (bound : ∃ n, ∀ x ∈ A, level h t x ≤ n)
     (r : C.Pair h t) : ∃ z : Step h t e, z.p ≤ r ∧ A ⊆ C.labels z.p := by
   obtain ⟨a, b, hab, ar, cover⟩ := pair_cover sm many m hi hs A ha bound r
   obtain ⟨f, fi, fg, fa⟩ := extend_drop sm hi e a a.level rfl
@@ -83,9 +83,9 @@ theorem step_dense (sm : C.SmallArrows) (many : C.ManyArrows) (m : C.HasMergers)
 
 /-- Both positions are in any upward closed set that contains the stronger
 one. No density assertion with a preassigned first position is used. -/
-theorem step_dense_below (sm : C.SmallArrows) (many : C.ManyArrows) (m : C.HasMergers)
+theorem step_dense_below (sm : C.SmallArrows 𝔠) (many : C.ManyArrows 𝔠) (m : C.HasMergers)
     (hi : Supplies h) (hs : Supplies t) (e : ∀ k, C.Hom (k+1) k)
-    (A : Set (I ⊕ J)) (ha : #A ≤ ℵ₁) (bound : ∃ n, ∀ x ∈ A, level h t x ≤ n)
+    (A : Set (I ⊕ J)) (ha : #A ≤ 𝔠) (bound : ∃ n, ∀ x ∈ A, level h t x ≤ n)
     (r : C.Pair h t) :
     ∃ z : Step h t e, z.q ≤ r ∧ z.p ≤ r ∧ A ⊆ C.labels z.p ∧ A ⊆ C.labels z.q := by
   obtain ⟨z, hp, cover⟩ := step_dense sm many m hi hs e A ha bound r

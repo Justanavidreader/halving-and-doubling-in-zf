@@ -1,13 +1,14 @@
 /- Paper reference: Halving-and-doubling.latex, §3.
 Bounded label sets and countably many pinned indices generate the support filter. -/
 
+import Mathlib.SetTheory.Cardinal.Continuum
 import Halving.SupportExceptional
 import OAI.SetTheory.PartitionConsistency.Forcing.HalvingTools
 
 /-!
 # Bounded supports in the symmetric system
 
-The label set has cardinality at most ℵ₁ and bounded levels. Only a
+The label set has cardinality at most 𝔠 and bounded levels. Only a
 countable subset of its index labels may additionally pin the rotations.
 The proof of normality uses the actual permutation action on labelled
 cycles. Conjugating a motion transports pointwise fixation of an entire
@@ -38,7 +39,7 @@ abbrev indices (J : Set (I ⊕ S)) : Set I := Sum.inl ⁻¹' J
 
 /-- Bounds on the two parts of a basic support. -/
 structure Admissible (h : I → ℕ) (t : S → ℕ) (J : Set (I ⊕ S)) (L : Set I) : Prop where
-  small : #J ≤ ℵ₁
+  small : #J ≤ 𝔠
   bounded : ∃ n, ∀ x ∈ J, level h t x ≤ n
   countable : L.Countable
   subset : L ⊆ indices J
@@ -53,7 +54,7 @@ theorem Admissible.union (a : Admissible h t J L) (b : Admissible h t J' L') :
   obtain ⟨m, hm⟩ := a.bounded
   obtain ⟨n, hn⟩ := b.bounded
   refine ⟨(Cardinal.mk_union_le _ _).trans ((add_le_add a.small b.small).trans_eq
-    (Cardinal.add_eq_self (Cardinal.aleph0_le_aleph 1))),
+    (Cardinal.add_eq_self Cardinal.aleph0_le_continuum)),
     ⟨max m n, ?_⟩, a.countable.union b.countable, Set.union_subset_union a.subset b.subset⟩
   rintro x (hx|hx)
   · exact (hm x hx).trans (le_max_left _ _)
@@ -171,7 +172,7 @@ theorem Fix_le (ha : Admissible h t J L) : Fix h t J ≤ fixOn h t J L :=
 
 /-- Even when the full root is too large to pin every rotation,
 the root can match any given support on a suitable finer basic subgroup. -/
-theorem rootSupport {D : Set (I ⊕ S)} (hd : #D ≤ ℵ₁)
+theorem rootSupport {D : Set (I ⊕ S)} (hd : #D ≤ 𝔠)
     (hb : ∃ n, ∀ x ∈ D, level h t x ≤ n) :
     ∀ K ∈ supportFilter h t, ∃ H ∈ supportFilter h t, Fix h t D ≤ H ∧
       ∀ g ∈ H, ∃ k ∈ Fix h t D, k⁻¹ * g ∈ K := by

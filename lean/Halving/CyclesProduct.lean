@@ -81,7 +81,7 @@ theorem realize_entry (p : PartialTable h t) (i : I)
 private theorem point_open (h : I → ℕ) (t : J → ℕ) (x : Point h) :
     MulAction.stabilizer (Motion h t) x ∈ supportFilter h t := by
   refine ⟨{.inl x.1}, {x.1}, ⟨by simpa only [Cardinal.mk_singleton] using
-    Cardinal.one_lt_aleph0.le.trans (Cardinal.aleph0_le_aleph 1), ⟨h x.1, ?_⟩, Set.countable_singleton _, ?_⟩, ?_⟩
+    Cardinal.one_lt_aleph0.le.trans Cardinal.aleph0_le_continuum, ⟨h x.1, ?_⟩, Set.countable_singleton _, ?_⟩, ?_⟩
   · rintro _ rfl
     exact le_rfl
   · rintro _ rfl
@@ -92,7 +92,7 @@ private theorem point_open (h : I → ℕ) (t : J → ℕ) (x : Point h) :
 private theorem label_open (h : I → ℕ) (t : J → ℕ) (l : I ⊕ J) :
     fixOn h t {l} ∅ ∈ supportFilter h t := by
   refine ⟨{l}, ∅, ⟨by simpa only [Cardinal.mk_singleton] using
-    Cardinal.one_lt_aleph0.le.trans (Cardinal.aleph0_le_aleph 1), ⟨level h t l, ?_⟩, Set.countable_empty,
+    Cardinal.one_lt_aleph0.le.trans Cardinal.aleph0_le_continuum, ⟨level h t l, ?_⟩, Set.countable_empty,
     Set.empty_subset _⟩, le_rfl⟩
   rintro _ rfl
   exact le_rfl

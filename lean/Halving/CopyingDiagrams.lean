@@ -24,7 +24,7 @@ variable {I J : Type u} {h : I → ℕ} {t : J → ℕ} {C : Levels.{u}}
 
 /-- A small, level-preserving partial prescription extends to a full
 permutation at each level, even when the prescribed image is not the domain. -/
-theorem extend_by_level (large : LargeLevels h) {R : Set I} (small : #R ≤ ℵ₁)
+theorem extend_by_level (large : LargeLevels h) {R : Set I} (small : #R ≤ 𝔠)
     (f : I → I) (inj : Set.InjOn f R) (grade : ∀ i, h (f i) = h i) :
     ∃ π : Equiv.Perm I, (∀ i, h (π i) = h i) ∧ ∀ i ∈ R, π i = f i := by
   let B (n : ℕ) := {i : I // h i = n}
@@ -35,10 +35,10 @@ theorem extend_by_level (large : LargeLevels h) {R : Set I} (small : #R ≤ ℵ�
     cases isEmpty_or_nonempty (B n) with
     | inl _ => exact ⟨1, fun i ↦ isEmptyElim i⟩
     | inr nonempty =>
-      have hB : ℵ₁ < #(B n) := by
+      have hB : 𝔠 < #(B n) := by
         obtain ⟨⟨i,rfl⟩⟩ := nonempty
         exact large i
-      have size : #(incl n ⁻¹' R) ≤ ℵ₁ :=
+      have size : #(incl n ⁻¹' R) ≤ 𝔠 :=
         (Cardinal.mk_preimage_of_injective (incl n) R (show Function.Injective (incl n) from
           Subtype.val_injective)).trans small
       exact extend_injOn (f := fn n)
@@ -52,7 +52,7 @@ theorem extend_by_level (large : LargeLevels h) {R : Set I} (small : #R ≤ ℵ�
 
 /-- One loop in the arrow category gives a permutation of the labelling
 pool. Every continuation of b is fixed pointwise. -/
-theorem place_loop (small : C.SmallArrows) (large : LargeLevels h)
+theorem place_loop (small : C.SmallArrows 𝔠) (large : LargeLevels h)
     (r : C.Diagram h) (b : C.Arrow r.level) (m : C.Hom r.level r.level)
     (fix : C.mul m b.val = b.val) :
     ∃ π : Equiv.Perm I, ∃ hp : ∀ i, h (π i) = h i,

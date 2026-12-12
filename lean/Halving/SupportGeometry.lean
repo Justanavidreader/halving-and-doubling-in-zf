@@ -36,7 +36,7 @@ theorem conjugate_Fix (g : Motion h t) (X : Set (I ⊕ S)) :
 
 variable (B : Type u) [PartialOrder D]
     (d : Motion h t →* (D ≃o D)) (hi : LargeLevels h) (hs : LargeLevels t)
-    (labels : D → Set (I ⊕ S)) (small : ∀ r, #(labels r) ≤ ℵ₁)
+    (labels : D → Set (I ⊕ S)) (small : ∀ r, #(labels r) ≤ 𝔠)
     (bounded : ∀ r, ∃ n, ∀ l ∈ labels r, level h t l ≤ n)
     (anti : Antitone labels)
     (amalgamate : ∀ {w v₀ v₁ s₀ s₁ z},
@@ -74,7 +74,7 @@ theorem geometry_equivariant : (G).Equivariant := by
   rw [labels_move, ← conjugate_Fix, Subgroup.mem_map_equiv, MulAut.conj_symm_apply]
   simp [mul_assoc]
 
-theorem local_dense (cover : ∀ J : Set (I ⊕ S), #J ≤ ℵ₁ →
+theorem local_dense (cover : ∀ J : Set (I ⊕ S), #J ≤ 𝔠 →
     (∃ n, ∀ x ∈ J, level h t x ≤ n) → ∀ r : D, ∃ s ≤ r, J ⊆ labels s)
     (σ : (system (Motion.sumProductAction B d)).Name) (r : D) :
     ∃ s ≤ r, (G).Local s σ := by

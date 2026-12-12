@@ -24,11 +24,11 @@ variable {X : Type u}
 
 /-- A small partial injection extends to a permutation by matching complements. -/
 theorem extend_injOn {A : Set X} {f : X → X} (hf : Set.InjOn f A)
-    (ha : #A ≤ ℵ₁) (hx : ℵ₁ < #X) :
+    (ha : #A ≤ 𝔠) (hx : 𝔠 < #X) :
     ∃ π : Equiv.Perm X, ∀ x ∈ A, π x = f x := by
   classical
   let : Infinite X := Cardinal.infinite_iff.mpr
-    ((Cardinal.aleph0_le_aleph 1).trans hx.le)
+    (Cardinal.aleph0_le_continuum.trans hx.le)
   have hd : #(Aᶜ : Set X) = #((f '' A)ᶜ : Set X) := by
     rw [Cardinal.mk_compl_of_infinite A (ha.trans_lt hx),
       Cardinal.mk_compl_of_infinite _ ((Cardinal.mk_image_le.trans ha).trans_lt hx)]
@@ -40,9 +40,9 @@ theorem extend_injOn {A : Set X} {f : X → X} (hf : Set.InjOn f A)
   rfl
 
 /-- Construct a permutation on one level. -/
-private theorem placeAt (hx : Nonempty X → ℵ₁ < #X)
+private theorem placeAt (hx : Nonempty X → 𝔠 < #X)
     {A B V Y : Set X} (ha : A ⊆ V) (hb : B ⊆ V)
-    (hv : #V ≤ ℵ₁) (hy : #Y ≤ ℵ₁) (g k : Equiv.Perm X)
+    (hv : #V ≤ 𝔠) (hy : #Y ≤ 𝔠) (g k : Equiv.Perm X)
     (hag : ∀ x ∈ A ∩ B, g x = k x)
     (hinj : ∀ x ∈ A, ∀ y ∈ B, g x = k y → x = y) :
     ∃ π : Equiv.Perm X, (∀ x ∈ A, π x = g x) ∧ (∀ x ∈ B, π x = k x) ∧
@@ -53,9 +53,9 @@ private theorem placeAt (hx : Nonempty X → ℵ₁ < #X)
   | inr h =>
     have hsize := hx h
     let : Infinite X := Cardinal.infinite_iff.mpr
-      ((Cardinal.aleph0_le_aleph 1).trans hsize.le)
+      (Cardinal.aleph0_le_continuum.trans hsize.le)
     let Z := Y ∪ (g '' A ∪ k '' B)
-    have hz : #Z ≤ ℵ₁ := small_union hy (small_union
+    have hz : #Z ≤ 𝔠 := small_union hy (small_union
       (Cardinal.mk_image_le.trans ((Cardinal.mk_le_mk_of_subset ha).trans hv))
       (Cardinal.mk_image_le.trans ((Cardinal.mk_le_mk_of_subset hb).trans hv)))
     have hle : #X ≤ #(Zᶜ : Set X) := (Cardinal.mk_compl_of_infinite Z (hz.trans_lt hsize)).ge
@@ -95,13 +95,13 @@ private theorem placeAt (hx : Nonempty X → ℵ₁ < #X)
 
 
 /-- Every occupied level has more labels than the support bound. -/
-def LargeLevels (h : X → ℕ) : Prop := ∀ x, ℵ₁ < #{y : X // h y = h x}
+def LargeLevels (h : X → ℕ) : Prop := ∀ x, 𝔠 < #{y : X // h y = h x}
 
 /-- Extend prescriptions on one side of the labels, respecting all levels. -/
 theorem placePool {L : Type u} (h : X → ℕ) (hx : LargeLevels h)
     (label : X → L) (hlabel : Function.Injective label)
     {A B V Y : Set L} (ha : A ⊆ V) (hb : B ⊆ V)
-    (hv : #V ≤ ℵ₁) (hy : #Y ≤ ℵ₁) (g k : Equiv.Perm X)
+    (hv : #V ≤ 𝔠) (hy : #Y ≤ 𝔠) (g k : Equiv.Perm X)
     (hg : ∀ x, h (g x) = h x) (hk : ∀ x, h (k x) = h x)
     (hag : ∀ x, label x ∈ A ∩ B → g x = k x)
     (hinj : ∀ x, label x ∈ A → ∀ y, label y ∈ B → g x = k y → x = y) :
@@ -115,7 +115,7 @@ theorem placePool {L : Type u} (h : X → ℕ) (hx : LargeLevels h)
     g.subtypeEquiv (fun x => by rw [hg])
   let q (n : ℕ) : Equiv.Perm (R n) :=
     k.subtypeEquiv (fun x => by rw [hk])
-  have hsize (n : ℕ) : Nonempty (R n) → ℵ₁ < #(R n) := by
+  have hsize (n : ℕ) : Nonempty (R n) → 𝔠 < #(R n) := by
     rintro ⟨⟨x, rfl⟩⟩; exact hx x
   have bi (n : ℕ) : Function.Injective (b n) :=
     fun x y e => Subtype.ext (hlabel e)
@@ -164,7 +164,7 @@ theorem inv_mul_mem_Fix (g k : Motion h t) {A : Set (I ⊕ S)}
 and put every other label of V outside Y. -/
 theorem place (hi : LargeLevels h) (hs : LargeLevels t)
     {C A B V Y : Set (I ⊕ S)} (_ca : C ⊆ A) (_cb : C ⊆ B)
-    (av : A ⊆ V) (bv : B ⊆ V) (hv : #V ≤ ℵ₁) (hy : #Y ≤ ℵ₁) (overlap : A ∩ B ⊆ C)
+    (av : A ⊆ V) (bv : B ⊆ V) (hv : #V ≤ 𝔠) (hy : #Y ≤ 𝔠) (overlap : A ∩ B ⊆ C)
     {g k : Motion h t} (hg : g ∈ Fix h t C) (hk : k ∈ Fix h t C)
     (image : g.labels '' A ∩ k.labels '' B ⊆ C) :
     ∃ u : Motion h t, g⁻¹ * u ∈ Fix h t A ∧ k⁻¹ * u ∈ Fix h t B ∧

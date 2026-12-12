@@ -51,7 +51,7 @@ theorem mix_members (a : Test F l) (hr : ∀ g ∈ G.root r, g.labels l = l)
     have h1 : fixOn h t {l} ∅ ∈ (M).filter := by
       refine ⟨{l}, ∅, ⟨?_,⟨level h t l, ?_⟩, Set.countable_empty, Set.empty_subset _⟩, le_rfl⟩
       · rw [Cardinal.mk_singleton]
-        exact Cardinal.one_le_aleph0.trans (Cardinal.aleph0_le_aleph _)
+        exact Cardinal.one_le_aleph0.trans Cardinal.aleph0_le_continuum
       · rintro _ rfl; exact le_rfl
     exact (M).normal.2.2.1 _ _ h1
       ((M).normal.2.2.1 _ _ (name_stab _) (name_stab _))

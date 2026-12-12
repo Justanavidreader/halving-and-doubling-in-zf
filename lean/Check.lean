@@ -20,23 +20,21 @@ run_cmd do
         throwError "{name} depends on disallowed axiom {ax}"
   logInfo m!"Audited {theorems.size} Halving theorem declarations; only allowed axioms occur."
 
--- The statements must also be read: an axiom-free implication may have hypotheses.
-#check Halving.Cycles.Example.consistent_oneWitness
-#print axioms Halving.Cycles.Example.consistent_oneWitness
-#check Halving.Forcing.MarkerGeometry.consistent_of_local_edges
-#print axioms Halving.Forcing.MarkerGeometry.consistent_of_local_edges
-#check Halving.Forcing.consistent_of_orbitFamilies
-#print axioms Halving.Forcing.consistent_of_orbitFamilies
+-- Start with the final statement and verify the two halves concern the same system.
+#check Halving.Model.separation
+#print axioms Halving.Model.separation
+#check Halving.Model.Diagrams.forces_halving
+#print axioms Halving.Model.Diagrams.forces_halving
+#check Halving.Model.Diagrams.forces_not_doubling
+#print axioms Halving.Model.Diagrams.forces_not_doubling
 
--- Compare the ground diagram construction and the scope of the alternative bridge.
-#check Halving.Diagrams.diagram_lemma_countable_stages
+-- Auxiliary checks. The diagram variant with countable stages is separate.
+#check Halving.Diagrams.diagram_geometry
 #print axioms Halving.Diagrams.diagram_geometry
-#check Halving.Diagrams.Levels.localGeometry_not_hasOrbitFamilies
-#print axioms Halving.Diagrams.Levels.localGeometry_not_hasOrbitFamilies
-
--- Direct condition approach. Read the hypotheses of the reduction.
-#check Halving.Model.product_with_negative
-#check Halving.Model.Diagrams.consistent_of_tables
-#print axioms Halving.Model.Diagrams.consistent_of_tables
+#print axioms Halving.Diagrams.diagram_lemma_countable_stages
+#print axioms Halving.Cycles.Example.consistent_oneWitness
 #print axioms Halving.ConditionCodes.edge_dense
 #print axioms Halving.ConditionCodes.even_card
+
+-- This failure explains why the final proof works with individual conditions.
+#print axioms Halving.Diagrams.Levels.localGeometry_not_hasOrbitFamilies

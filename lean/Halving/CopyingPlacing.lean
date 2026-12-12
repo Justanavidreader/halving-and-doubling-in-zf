@@ -4,6 +4,8 @@ Both coordinate orientations admit placements fixing the other side. -/
 import Halving.CopyingStage
 import Halving.LocalityStage
 
+open scoped Cardinal
+
 /-!
 # Placements of an actual family of probes
 
@@ -29,7 +31,7 @@ structure Relabelling where
   place : ∀ i, r.rename (perm i) (grade i) = P.copy i
   fixes : ∀ i, ∀ x ∈ (r.sub P.b).labels, perm i x = x
 
-def relabelling (small : C.SmallArrows) (large : LargeLevels h) : P.Relabelling := by
+def relabelling (small : C.SmallArrows 𝔠) (large : LargeLevels h) : P.Relabelling := by
   have H (i : A) := place_loop small large r P.b (P.loop i) (P.fix i)
   choose π grade place fixes using H
   exact ⟨π,grade,place,fixes⟩

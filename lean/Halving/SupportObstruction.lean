@@ -7,6 +7,8 @@ import Halving.AssemblyOrbits
 import Halving.Infinity
 import Halving.LocalityConcrete
 
+open scoped Cardinal
+
 /-!
 # Why matching every local quotient over actual filters is too strong
 
@@ -177,14 +179,15 @@ the further combinatorial properties of the paper. -/
 theorem localGeometry_not_hasOrbitFamilies
     {I J : Type u} {h : I → ℕ} {t : J → ℕ}
     (C : Levels.{u}) (B : Type u) [Uncountable B]
-    (sm : C.SmallArrows) (m : C.HasMergers) (many : C.ManyArrows)
+    (sm : C.SmallArrows 𝔠) (m : C.HasMergers) (many : C.ManyArrows 𝔠)
     (hi : Supplies h) (hj : Supplies t)
     (p : SumData h t B × C.Pair h t) (N : Type v) [AddAction (Rotation h) N] :
     ¬ HasOrbitFamilies.{u,v,w} (C.localGeometry B sm m hi hj) p h N := by
-  have hp : 0 < Cardinal.mk {i : I // h i = 0} := lt_trans (by simp) (hi 0)
+  have hp : 0 < Cardinal.mk {i : I // h i = 0} := Cardinal.continuum_pos.trans (hi 0)
   obtain ⟨i⟩ := Cardinal.mk_ne_zero_iff.mp hp.ne'
   exact not_hasOrbitFamilies_of_cover (fun _ => rfl)
-    (cover sm many m hi hj) (.inl i.val) p
+    (fun A hA => cover sm many m hi hj A (hA.trans Cardinal.aleph_one_le_continuum))
+    (.inl i.val) p
 
 end Diagrams.Levels
 end Halving

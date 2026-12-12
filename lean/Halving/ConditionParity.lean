@@ -298,5 +298,4 @@ theorem even_card {p : P} {F : Finset C} (E : A.ExactOccupancy r p F)
 
 end OldAction
 
-
 end Halving.ConditionCodes

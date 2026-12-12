@@ -35,13 +35,13 @@ variable {ι L Γ D : Type u} {Val : ι → Type} [Group Γ] [PartialOrder D]
 
 /-- Each local member can be represented at the base on some stronger
 data condition, without strengthening the diagram. -/
-private def CanDescend (d : Data Val) (base : D) (X : S.Name) : Prop :=
+def CanDescend (d : Data Val) (base : D) (X : S.Name) : Prop :=
   ∀ e ≤ d, ∀ s ≤ base, ∀ x : S.Name, G.Local s x → nameRank x.raw ≤ nameRank X.raw →
     S.atomic.MemF (e, s) x X → ∃ c ≤ e, ∃ y : S.Name, G.Local base y ∧
       nameRank y.raw ≤ nameRank X.raw ∧ S.atomic.EqF (c, s) x y
 
 /-- The witnesses may change with the requested finite lower bound. -/
-private def Room (base : D) (X : S.Name) (e : Data Val) (n : ℕ) : Prop :=
+def Room (base : D) (X : S.Name) (e : Data Val) (n : ℕ) : Prop :=
   ∃ f : Fin n → S.Name,
     (∀ i, G.Local base (f i) ∧ nameRank (f i).raw ≤ nameRank X.raw ∧
       S.atomic.MemF (e, base) (f i) X) ∧
@@ -73,7 +73,7 @@ private theorem fresh_member (local_dense : ∀ (σ : S.Name) (r : D), ∃ s ≤
       (S.atomic.eq_trans (S.atomic.eq_mono hle hzx) hxy))
     (S.atomic.eq_mono (show (c, s) ≤ (c, base) from ⟨le_rfl, hsb⟩) heq)
 
-private theorem room_below (local_dense : ∀ (σ : S.Name) (r : D), ∃ s ≤ r, G.Local s σ)
+theorem room_below (local_dense : ∀ (σ : S.Name) (r : D), ∃ s ≤ r, G.Local s σ)
     (hX : G.Local base X) (hi : S.Forces ![X] (d, base) infiniteSet)
     (hd : G.CanDescend d base X) (n : ℕ) (e : Set.Iic d) :
     ∃ c : Set.Iic d, c ≤ e ∧ G.Room base X c.val n := by

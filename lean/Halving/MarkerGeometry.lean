@@ -17,9 +17,9 @@ variable {I J D : Type u} {h : I → ℕ} {t : J → ℕ} [PartialOrder D]
 when their intersection is exactly the common starting diagram. -/
 structure MarkerGeometry (d : Motion h t →* (D ≃o D)) where
   labels : D → Set J
-  small : ∀ r, #(labels r) ≤ ℵ₁
+  small : ∀ r, #(labels r) ≤ 𝔠
   bounded : ∀ r, ∃ n, ∀ j ∈ labels r, t j ≤ n
-  cover : ∀ (A : Set J), #A ≤ ℵ₁ → (∃ n, ∀ j ∈ A, t j ≤ n) →
+  cover : ∀ (A : Set J), #A ≤ 𝔠 → (∃ n, ∀ j ∈ A, t j ≤ n) →
     ∀ p : D, ∃ q ≤ p, A ⊆ labels q
   amalgamate : ∀ r q : D, r ≤ q → ∀ g : Motion h t, g.permI = 1 →
     (∀ s ∈ labels q, g.permS s = s) →

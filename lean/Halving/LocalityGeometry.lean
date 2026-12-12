@@ -1,6 +1,7 @@
 /- Paper reference: Halving-and-doubling.latex, §3.
 Restriction of a data coordinate retains it only when all endpoints survive. -/
 
+import Mathlib.SetTheory.Cardinal.Continuum
 import Halving.LocalityRank
 import Halving.CopyingConditions
 
@@ -42,10 +43,10 @@ theorem le_cut (endpts : ι → Set L) (X : Set L) (d : Data Val) :
     d ≤ cut endpts X d := d.le_restrict _
 
 theorem foot_small {endpts : ι → Set L} (h : ∀ i, (endpts i).Countable)
-    (d : Data Val) : #(foot endpts d) ≤ ℵ₁ :=
+    (d : Data Val) : #(foot endpts d) ≤ 𝔠 :=
   (Cardinal.mk_le_aleph0_iff.mpr
     (Set.Countable.biUnion d.countable_dom (fun i _ => h i))).trans
-    (aleph0_le_aleph _)
+    aleph0_le_continuum
 
 theorem foot_cut (endpts : ι → Set L) (X : Set L) (d : Data Val) :
     foot endpts (cut endpts X d) ⊆ X := by
@@ -106,10 +107,10 @@ theorem amalgamate_data {a b c : Data Val}
   obtain ⟨f,hfe,hfc⟩ := ec
   exact ⟨f,hfe.trans ea,hfe.trans eb,hfc⟩
 
-theorem small_union {X Y : Set L} (hx : #X ≤ ℵ₁) (hy : #Y ≤ ℵ₁) :
-    #(X ∪ Y : Set L) ≤ ℵ₁ :=
+theorem small_union {X Y : Set L} (hx : #X ≤ 𝔠) (hy : #Y ≤ 𝔠) :
+    #(X ∪ Y : Set L) ≤ 𝔠 :=
   (Cardinal.mk_union_le X Y).trans
-    ((add_le_add hx hy).trans_eq (Cardinal.add_eq_self (aleph0_le_aleph _)))
+    ((add_le_add hx hy).trans_eq (Cardinal.add_eq_self aleph0_le_continuum))
 
 /-- The two diagrams meet in exactly a common subdiagram. The reverse
 inclusion follows from contravariance of the label sets. -/
@@ -128,7 +129,7 @@ structure Motions (Γ L : Type u) [Group Γ] where
   fix : Set L → Subgroup Γ
   anti : Antitone fix
   place : ∀ {C A B V Y : Set L}, C ⊆ A → C ⊆ B → A ⊆ V → B ⊆ V →
-    #V ≤ ℵ₁ → #Y ≤ ℵ₁ → A ∩ B ⊆ C →
+    #V ≤ 𝔠 → #Y ≤ 𝔠 → A ∩ B ⊆ C →
     ∀ {g h : Γ}, g ∈ fix C → h ∈ fix C → perm g '' A ∩ perm h '' B ⊆ C →
     ∃ k : Γ, g⁻¹ * k ∈ fix A ∧ h⁻¹ * k ∈ fix B ∧
       perm k '' V ∩ Y ⊆ perm g '' A ∪ perm h '' B
@@ -136,7 +137,7 @@ structure Motions (Γ L : Type u) [Group Γ] where
 namespace Motions
 
 theorem fresh (M : Motions Γ L) {A V Y : Set L} (h : A ⊆ V)
-    (hv : #V ≤ ℵ₁) (hy : #Y ≤ ℵ₁) :
+    (hv : #V ≤ 𝔠) (hy : #Y ≤ 𝔠) :
     ∃ k ∈ M.fix A, M.perm k '' V ∩ Y ⊆ A := by
   obtain ⟨k,hk,_,hm⟩ := M.place (C := A) (A := A) (B := A)
     Set.Subset.rfl Set.Subset.rfl h h hv hy Set.inter_subset_left
@@ -151,7 +152,7 @@ structure Geometry (S : SymmetricSystem.{u} (Data Val × D) Γ) (L : Type u) whe
   motion : Motions Γ L
   labels : D → Set L
   endpts : ι → Set L
-  small : ∀ r, #(labels r) ≤ ℵ₁
+  small : ∀ r, #(labels r) ≤ 𝔠
   count : ∀ i, (endpts i).Countable
   anti : Antitone labels
   amalgamate : ∀ {w v₀ v₁ s₀ s₁ t},
@@ -184,7 +185,7 @@ abbrev trigger (d : Data Val) (r : D) := (G.restrict d r, r)
 
 abbrev used (p : Data Val × D) := G.labels p.2 ∪ foot G.endpts p.1
 
-theorem used_small (p : Data Val × D) : #(G.used p) ≤ ℵ₁ :=
+theorem used_small (p : Data Val × D) : #(G.used p) ≤ 𝔠 :=
   small_union (G.small _) (foot_small G.count _)
 
 theorem root_mono (h : s ≤ r) : G.root s ≤ G.root r :=

@@ -28,7 +28,7 @@ namespace Condition
 variable {r s w : C.Condition h}
 
 /-- Three compatible prescriptions can be filled at any higher level. -/
-theorem merge_three_at (sm : C.SmallArrows) (pool : Supplies h) (m : C.HasMergers)
+theorem merge_three_at (sm : C.SmallArrows 𝔠) (pool : Supplies h) (m : C.HasMergers)
     (a : Fits r s) (b : Fits r w) (c : Fits s w) (H : ℕ)
     (hr : height r < H) (hs : height s < H) (hw : height w < H) :
     ∃ d : C.Diagram h, d.level = H ∧ (d : C.Condition h) ≤ r ∧
@@ -49,7 +49,7 @@ theorem merge_three_at (sm : C.SmallArrows) (pool : Supplies h) (m : C.HasMerger
   obtain ⟨d, hd, he⟩ := merge_at (fun i : U => i.val) sm pool m fits H high
   exact ⟨d, hd, he ⟨r, by simp [U]⟩, he ⟨s, by simp [U]⟩, he ⟨w, by simp [U]⟩⟩
 
-theorem merge_three (sm : C.SmallArrows) (pool : Supplies h) (m : C.HasMergers)
+theorem merge_three (sm : C.SmallArrows 𝔠) (pool : Supplies h) (m : C.HasMergers)
     (a : Fits r s) (b : Fits r w) (c : Fits s w) :
     ∃ d, d ≤ r ∧ d ≤ s ∧ d ≤ w := by
   obtain ⟨d, _, e⟩ := merge_three_at sm pool m a b c
@@ -58,11 +58,11 @@ theorem merge_three (sm : C.SmallArrows) (pool : Supplies h) (m : C.HasMergers)
 
 /-- Prescribed labels are first put into a separate diagram one level below
 the requested height. They are then amalgamated with the original condition. -/
-theorem cover_at (sm : C.SmallArrows) (many : C.ManyArrows) (pool : Supplies h)
-    (m : C.HasMergers) (A : Set I) (ha : #A ≤ ℵ₁) (p : C.Condition h)
+theorem cover_at (sm : C.SmallArrows 𝔠) (many : C.ManyArrows 𝔠) (pool : Supplies h)
+    (m : C.HasMergers) (A : Set I) (ha : #A ≤ 𝔠) (p : C.Condition h)
     (H : ℕ) (hp : height p < H) (high : ∀ i ∈ A, h i + 1 < H) :
     ∃ q : C.Diagram h, q.level = H ∧ (q : C.Condition h) ≤ p ∧ A ⊆ q.labels := by
-  have smallA : #((A \ labels p) : Set I) ≤ ℵ₁ :=
+  have smallA : #((A \ labels p) : Set I) ≤ 𝔠 :=
     (Cardinal.mk_le_mk_of_subset Set.sdiff_subset).trans ha
   have apart : Disjoint (A \ labels p) (labels p) :=
     Set.disjoint_left.mpr (fun _ hi => hi.2)
@@ -79,8 +79,8 @@ theorem cover_at (sm : C.SmallArrows) (many : C.ManyArrows) (pool : Supplies h)
   · exact labels_anti qp e
   · exact labels_anti qs (cover ⟨hi,e⟩)
 
-theorem cover (sm : C.SmallArrows) (many : C.ManyArrows) (pool : Supplies h)
-    (m : C.HasMergers) (A : Set I) (ha : #A ≤ ℵ₁) (high : ∃ n, ∀ i ∈ A, h i ≤ n)
+theorem cover (sm : C.SmallArrows 𝔠) (many : C.ManyArrows 𝔠) (pool : Supplies h)
+    (m : C.HasMergers) (A : Set I) (ha : #A ≤ 𝔠) (high : ∃ n, ∀ i ∈ A, h i ≤ n)
     (p : C.Condition h) : ∃ q ≤ p, A ⊆ labels q := by
   obtain ⟨n, hn⟩ := high
   obtain ⟨q, _, hq, e⟩ := cover_at sm many pool m A ha p
@@ -122,7 +122,7 @@ theorem fits_right {r s z : C.Pair h t} (e : Meets C.labels r s z) :
     (e.overlap ⟨(C.inr_mem_labels s i).mpr hi.1, (C.inr_mem_labels z i).mpr hi.2⟩)⟩
 
 /-- The three-diagram amalgamation used by the locality calculation. -/
-theorem amalgamate (sm : C.SmallArrows) (m : C.HasMergers)
+theorem amalgamate (sm : C.SmallArrows 𝔠) (m : C.HasMergers)
     (hi : Supplies h) (hs : Supplies t) {w v₀ v₁ s₀ s₁ z : C.Pair h t}
     (a : Meets C.labels s₀ w v₀) (b : Meets C.labels s₁ w v₁) (c : Meets C.labels z v₀ v₁) :
     ∃ y, y ≤ w ∧ y ≤ v₀ ∧ y ≤ v₁ := by
@@ -133,15 +133,15 @@ theorem amalgamate (sm : C.SmallArrows) (m : C.HasMergers)
   exact ⟨(x,y), ⟨xa,ya⟩, ⟨xb,yb⟩, ⟨xc,yc⟩⟩
 
 /-- Synchronized levels can be required when covering all the given labels. -/
-theorem pair_cover (sm : C.SmallArrows) (many : C.ManyArrows) (m : C.HasMergers)
-    (hi : Supplies h) (hs : Supplies t) (A : Set (I ⊕ J)) (ha : #A ≤ ℵ₁)
+theorem pair_cover (sm : C.SmallArrows 𝔠) (many : C.ManyArrows 𝔠) (m : C.HasMergers)
+    (hi : Supplies h) (hs : Supplies t) (A : Set (I ⊕ J)) (ha : #A ≤ 𝔠)
     (bound : ∃ n, ∀ x ∈ A, level h t x ≤ n) (p : C.Pair h t) :
     ∃ (r : C.Diagram h) (s : C.Diagram t), r.level = s.level ∧
       ((r,s) : C.Pair h t) ≤ p ∧ A ⊆ C.labels ((r,s) : C.Pair h t) := by
-  have left : #(Sum.inl ⁻¹' A) ≤ ℵ₁ :=
+  have left : #(Sum.inl ⁻¹' A) ≤ 𝔠 :=
     (Cardinal.mk_le_of_injective (f := fun i : Sum.inl ⁻¹' A => (⟨Sum.inl i.val, i.property⟩ : A))
       (fun _ _ e => Subtype.ext (Sum.inl.inj (congrArg Subtype.val e)))).trans ha
-  have right : #(Sum.inr ⁻¹' A) ≤ ℵ₁ :=
+  have right : #(Sum.inr ⁻¹' A) ≤ 𝔠 :=
     (Cardinal.mk_le_of_injective (f := fun j : Sum.inr ⁻¹' A => (⟨Sum.inr j.val, j.property⟩ : A))
       (fun _ _ e => Subtype.ext (Sum.inr.inj (congrArg Subtype.val e)))).trans ha
   obtain ⟨n, hn⟩ := bound
@@ -155,8 +155,8 @@ theorem pair_cover (sm : C.SmallArrows) (many : C.ManyArrows) (m : C.HasMergers)
   · exact (C.inl_mem_labels _ _).mpr (a e)
   · exact (C.inr_mem_labels _ _).mpr (b e)
 
-theorem cover (sm : C.SmallArrows) (many : C.ManyArrows) (m : C.HasMergers)
-    (hi : Supplies h) (hs : Supplies t) (A : Set (I ⊕ J)) (ha : #A ≤ ℵ₁)
+theorem cover (sm : C.SmallArrows 𝔠) (many : C.ManyArrows 𝔠) (m : C.HasMergers)
+    (hi : Supplies h) (hs : Supplies t) (A : Set (I ⊕ J)) (ha : #A ≤ 𝔠)
     (bound : ∃ n, ∀ x ∈ A, level h t x ≤ n) (p : C.Pair h t) :
     ∃ q ≤ p, A ⊆ C.labels q := by
   obtain ⟨r, s, _, rp, a⟩ := pair_cover sm many m hi hs A ha bound p
@@ -179,7 +179,7 @@ theorem Condition.rename_fits {r q : C.Condition t} (rq : r ≤ q)
   exact (fixed j a).symm ▸ a
 
 /-- The marker properties for the actual two-coordinate poset. -/
-def markerGeometry (h : I → ℕ) (sm : C.SmallArrows) (many : C.ManyArrows)
+def markerGeometry (h : I → ℕ) (sm : C.SmallArrows 𝔠) (many : C.ManyArrows 𝔠)
     (m : C.HasMergers) (pool : Supplies t) :
     Halving.Forcing.MarkerGeometry (C.onD h t) where
   labels r := Condition.labels r.2

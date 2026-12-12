@@ -45,14 +45,14 @@ theorem purePerms_pin (g : purePerms h t J) {i : I} (hi : i ∈ indices J) :
     g.val.permI i = i := Sum.inl.inj (g.property.2 _ hi)
 
 theorem move_site (hi : LargeLevels h) (t : S → ℕ)
-    (hJ : #J ≤ ℵ₁) {i : I} (hiJ : i ∉ indices J)
+    (hJ : #J ≤ 𝔠) {i : I} (hiJ : i ∉ indices J)
     {L : Set I} (hL : L.Countable) :
     ∃ g ∈ purePerms h t J, g.permI i ∉ L := by
-  have ha : #(indices J) ≤ ℵ₁ :=
+  have ha : #(indices J) ≤ 𝔠 :=
     (Cardinal.mk_preimage_of_injective _ _ Sum.inl_injective).trans hJ
-  have hv : #({i} ∪ indices J : Set I) ≤ ℵ₁ :=
-    Halving.Locality.small_union (by rw [Cardinal.mk_singleton]; exact Cardinal.one_le_aleph0.trans (Cardinal.aleph0_le_aleph _)) ha
-  have hy : #L ≤ ℵ₁ := (Cardinal.mk_le_aleph0_iff.mpr hL).trans (Cardinal.aleph0_le_aleph _)
+  have hv : #({i} ∪ indices J : Set I) ≤ 𝔠 :=
+    Halving.Locality.small_union (by rw [Cardinal.mk_singleton]; exact Cardinal.one_le_aleph0.trans Cardinal.aleph0_le_continuum) ha
+  have hy : #L ≤ 𝔠 := (Cardinal.mk_le_aleph0_iff.mpr hL).trans Cardinal.aleph0_le_continuum
   obtain ⟨π, hp, hA, _, hf⟩ := placePool h hi id Function.injective_id
     (A := indices J) (B := indices J) Set.subset_union_right Set.subset_union_right
     hv hy 1 1 (fun _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ _ _ e => e)
@@ -66,7 +66,7 @@ variable {P : Type v} [PartialOrder P] {r : Motion h t →* (P ≃o P)}
   {σ : (system r).Name}
 
 /-- At a local name the intrinsic exceptional set lies within the diagram. -/
-theorem exceptional_local (hi : LargeLevels h) (hJ : #J ≤ ℵ₁)
+theorem exceptional_local (hi : LargeLevels h) (hJ : #J ≤ 𝔠)
     (hσ : ∀ g ∈ purePerms h t J, g • σ = σ) (W : Set I) :
     exceptional h W σ ⊆ indices J := by
   obtain ⟨X,L,hXL,hf⟩ := name_support r σ
@@ -89,7 +89,7 @@ theorem exceptional_local (hi : LargeLevels h) (hJ : #J ≤ ℵ₁)
 
 /-- Pure permutation locality suffices for the full root used in the
 mixture and decision arguments. -/
-theorem local_iff_pure (hi : LargeLevels h) (hJ : #J ≤ ℵ₁) (σ : (system r).Name) :
+theorem local_iff_pure (hi : LargeLevels h) (hJ : #J ≤ 𝔠) (σ : (system r).Name) :
     (∀ g ∈ Fix h t J, g • σ = σ) ↔ ∀ g ∈ purePerms h t J, g • σ = σ := by
   refine ⟨fun hf g hg => hf g (purePerms_le_Fix _ _ _ hg), ?_⟩
   intro hp g hg

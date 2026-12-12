@@ -4,6 +4,8 @@ Prescribed identifications of positions become equality of labels. -/
 import Halving.DiagramsAllocation
 import Halving.DiagramsMerger
 
+open scoped Cardinal
+
 /-!
 # Realizing finite mergers by actual diagram labels
 
@@ -98,7 +100,7 @@ def plan (h : Overlaps d) : C.Plan (fun i => (d i).level) where
     exact overlap a b all
 
 /-- Merge a finite family at any specified higher level. -/
-theorem merge_at [Finite J] (sm : C.SmallArrows) (pool : Supplies h)
+theorem merge_at [Finite J] (sm : C.SmallArrows 𝔠) (pool : Supplies h)
     (m : C.HasMergers) (e : Overlaps d) (H : ℕ) (high : ∀ i, (d i).level < H) :
     ∃ r : C.Diagram h, r.level = H ∧ ∀ i, r ≤ d i := by
   obtain ⟨link, spec⟩ := m _ (plan d e) H high
@@ -144,7 +146,7 @@ theorem fits_disjoint {r s : C.Condition h} (e : Disjoint (labels r) (labels s))
 
 def height : C.Condition h → ℕ := WithTop.recTopCoe 0 Diagram.level
 
-theorem merge_at (d : J → C.Condition h) [Finite J] (sm : C.SmallArrows)
+theorem merge_at (d : J → C.Condition h) [Finite J] (sm : C.SmallArrows 𝔠)
     (pool : Supplies h) (m : C.HasMergers) (fits : ∀ i j, Fits (d i) (d j))
     (H : ℕ) (high : ∀ i, height (d i) < H) :
     ∃ r : C.Diagram h, r.level = H ∧ ∀ i, (r : C.Condition h) ≤ d i := by

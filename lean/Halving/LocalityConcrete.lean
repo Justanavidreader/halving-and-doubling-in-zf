@@ -8,6 +8,8 @@ import Halving.LocalityFibre
 import Halving.LocalityCopy
 import Halving.LocalitySmall
 
+open scoped Cardinal
+
 /-!
 # Local representations for the labelled diagram product
 
@@ -26,7 +28,7 @@ universe u
 
 variable {I J : Type u} {h : I → ℕ} {t : J → ℕ}
   (C : Levels.{u}) (B : Type u)
-  (sm : C.SmallArrows) (m : C.HasMergers) (hi : Supplies h) (hj : Supplies t)
+  (sm : C.SmallArrows 𝔠) (m : C.HasMergers) (hi : Supplies h) (hj : Supplies t)
 
 /-- The product geometry used throughout the locality argument. -/
 def localGeometry : Geometry (system (Motion.sumProductAction B (C.onD h t))) (I ⊕ J) :=
@@ -41,7 +43,7 @@ theorem localGeometry_equivariant : (G).Equivariant :=
     C.labels (C.labels_small sm) C.labels_bounded C.labels_anti (amalgamate sm m hi hj)
     C.labels_move C.fixedD
 
-theorem localGeometry_dense (many : C.ManyArrows)
+theorem localGeometry_dense (many : C.ManyArrows 𝔠)
     (σ : (system (Motion.sumProductAction B (C.onD h t))).Name) (r : C.Pair h t) :
     ∃ s ≤ r, (G).Local s σ :=
   Support.local_dense B (C.onD h t) (fun i => hi (h i)) (fun j => hj (t j))
