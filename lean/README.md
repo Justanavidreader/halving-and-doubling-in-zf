@@ -43,6 +43,22 @@ soundness argument. The [audit](Check.lean) inspects transitive axiom
 dependencies and prints the key theorem signatures. Hypotheses in a
 theorem signature matter even when the axiom check passes.
 
+### Replaying the main results
+
+To check the exported proof terms in a fresh kernel, use the following
+commands in a shell with byte-preserving redirection. The export is about
+106 MiB. The last command uses a separate kernel implementation.
+
+```sh
+lake env leanexport Halving.Answer -- Halving.Model.not_provable Halving.Model.full_consistency Halving.Model.exists_countable_model > halving.ndjson
+lake env leanchecker --from-export halving.ndjson
+lake env lean4lean --import halving.ndjson
+```
+
+Both replay checks accepted the export with Lean 4.36.0. They check the
+proofs and the declarations they use. To check that the formal sentences
+express the intended question, read the definitions linked above.
+
 ## Guide to the paper and the code
 
 Use this table alongside the [PDF](../paper/Halving-and-doubling.pdf)
