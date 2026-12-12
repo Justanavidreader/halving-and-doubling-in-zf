@@ -1,0 +1,1219 @@
+% Standalone LaTeX. Run tectonic Halving-and-doubling.latex
+% or run pdflatex Halving-and-doubling.latex twice.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.92in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{27,69,101}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+ pdftitle={Halving and doubling infinite cardinals in ZF}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\HP}{\mathrm{P}}
+\newcommand{\DP}{\mathrm{Q}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\I}{\mathcal I}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\bpair}[2]{\langle #1,#2\rangle^{\bullet}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{\bfseries Halving and doubling infinite cardinals in ZF}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+\begin{abstract}
+Assuming ZF is consistent, we obtain a symmetric model of ZF in
+which every infinite set splits into two equinumerous parts, yet
+some infinite set contains no two disjoint copies of itself.
+The example is a union of finite cycles whose lengths range over
+the positive powers of two.
+For each \(n\) there is a simultaneous choice of origins modulo
+\(2^n\) on the cycles of length at least \(2^n\). Increasing \(n\)
+by one splits nontrivial rotation orbits into isomorphic pieces
+that can be paired. No single support determines origins at all levels.
+\end{abstract}
+
+\section{The question and the idea of the proof}
+
+Write \(2X=\{0,1\}\times X\) and let \(\cong\) denote equinumerosity.
+In MathOverflow question 516973, jiahui \cite{MO} asks whether
+the first of the following statements implies the second in ZF.
+\begin{align*}
+ (\HP)&\qquad \text{For every infinite \(X\) there is a \(Y\) with \(X\cong 2Y\).}\\
+ (\DP)&\qquad \text{For every infinite \(X\) we have \(X\cong 2X\).}
+\end{align*}
+The sets here need not be well-orderable. A witness to \(\HP\) on \(X\)
+can equivalently be given by a partition into pairs with one member of
+each pair designated first. We call this an \emph{oriented matching}.
+Its first and second members form the two desired halves.
+Halpern and Howard \cite[Theorem~4.1]{HH} show that
+\(X\cong 2X\) is equivalent to \(X\cong\omega\times Y\) for some \(Y\).
+
+\begin{theorem}\label{main}
+\(\Con(\ZF)\) implies \(\Con(\ZF+\CH+\HP+\neg\DP)\).
+In the latter model there is an infinite \(X_*\) for which there is
+no injection \(2X_*\to X_*\).
+\end{theorem}
+
+Thus the answer is negative, even with \(2^\omega\cong\omega_1\).
+Forgetting the orientations gives the model sought by Tachtsis
+\cite[Section~4, problem~(5)]{Tachtsis}, with universal partition into
+pairs and failure of \(\DP\).
+
+\subsection*{Why one more bit suffices}
+
+Put \(C_h=\Z/2^h\Z\) for \(h\ge 1\). Imagine the points over an index
+\(i\) of level \(h\) as a cycle on which \(C_h\) acts regularly.
+There is a successor, but no preferred zero. A parameter \(s\) of
+level \(n\), called a \emph{marker}, singles out a residue class
+modulo \(2^{\min(n,h)}\) over every \(i\). A level-one marker gives a
+matching on the union of the cycles by pairing each marked point with
+its successor. A fixed support uses markers of bounded level. At higher
+levels an input can still be rotated without changing a proposed image
+in a different cycle. Thus an injection must send both copies of a
+sufficiently high cycle into that same finite cycle.
+
+Why should \emph{every} infinite set split in half? Suppose an
+abelian group \(H\) of bounded \(2\)-power exponent acts transitively
+on a set \(H/D\) with more than one point. The \(2H\)-orbits are the
+\([H:D+2H]\) cosets of \((D+2H)/D\), and translations identify any two.
+The quotient \(H/(D+2H)\) is a nonzero vector space
+over \(\mathbb F_2\), since \(H/D=2(H/D)\) would imply
+\(H/D=2^k(H/D)=0\) for large \(k\). The number of orbits is therefore
+even or infinite. Passing from level \(n\) to \(n+1\) effects exactly
+this restriction of the rotation group.
+
+Two issues remain. Elements requiring new markers, and those fixed
+by all the relevant rotations, may escape this calculation. We show
+that their orbits occur with infinite multiplicity. Also the choices
+of pairings must agree on overlapping supports. For both purposes
+we adapt the diagram method of \cite[Sections 2--6]{PP}, using
+separate diagrams for indices and markers. Copying only the markers
+leaves the rotation group on the indices unchanged.
+
+The construction and the failure of
+\(\DP\) occupy Sections~\ref{diagrams}--\ref{negative}.
+For \(\HP\), Section~\ref{ideals} groups elements by the supports
+on which they can be named. Section~\ref{multiplicity} counts the
+rotation orbits in each group, and Section~\ref{assembly} makes
+the pairings agree under changes of support. We assume familiarity
+with ordinary set forcing and the constructible universe. We include
+the symmetric model argument in Appendix~\ref{symproof}.
+
+\section{Diagrams}\label{diagrams}
+
+Work in a ground model \(V\) of \(\ZFC+\CH\). A diagram will
+be a family of labels in specified positions. Larger diagrams will
+be stronger conditions. The point of specifying positions is that
+every label determines a whole subdiagram. Two conditions sharing
+a label can be compatible only if they agree on this subdiagram.
+This lets us prescribe many copies of a support with controlled
+intersections, as needed in Lemma~\ref{copy}.
+
+The positions are arrows in a small category \(\T\) whose
+objects are the positive integers, called levels. An arrow goes from
+a level to the same or a lower level. Write \(ab\) for \emph{first}
+\(a\), \emph{then} \(b\), and \(1_h\) for the identity at \(h\).
+Let \(T_h\) be the set of all arrows starting at \(h\). For
+\(a:h\to k\) its \emph{cone} is \(aT_k\), a copy of \(T_k\).
+A \emph{loop} has the same
+source and target. Write \(a\preceq b\) if \(b=ax\), in which case
+we call \(a\) a \emph{prefix} or \emph{divisor} of \(b\). Put
+\(\dn b=\{a:a\preceq b\}\). An ideal is a nonempty downward closed,
+upward directed set. We use this convention for forcing orders as well.
+
+\begin{lemma}[Diagram lemma]\label{geometry}
+There is such a category with at most \(\aleph_1\) arrows and with
+\(\aleph_1\) arrows from \(h\) to \(k\) whenever \(h>k\). It has
+distinguished arrows \(e_k:k+1\to k\) and the following properties.
+\begin{enumerate}
+\item\label{geomorder}
+Left cancellation holds and no product of nonidentity arrows is an
+identity. Thus \(\preceq\) is a partial order. Two cones with common
+source are disjoint or meet in a cone, rooted at the join of their
+roots.
+\item\label{geommerge}
+Finitely many copies of \(T_{h_i}\) may be embedded in \(T_H\)
+by left multiplication for any \(H>\max_i h_i\), with the following
+prescribed intersections. For each pair of copies prescribe either
+disjointness or the identification \(a_{ij}x\sim a_{ji}x\) for all
+continuations \(x\), where the two arrows have the same target.
+The prescriptions together with equality must already form an
+equivalence relation, injective on each copy. The embeddings realize
+exactly these identifications.
+\item\label{geomcopy}
+Let \(a:H\to k+1\), \(b=ae_k\), and let \(U\) be an ideal in
+\(\dn a\) consisting of loops at \(H\).
+There are \(\aleph_1\) loops \(m\) at \(H\) with
+\[
+ mb=b,\qquad \dn m\cap\dn a=U,\qquad
+ z\vee m=b\quad(z\preceq a,\ z\notin U).
+\]
+Their cones intersect pairwise exactly in the cone of \(b\).
+\item\label{geomloops}
+Every ideal in \(\dn a\) consisting of loops is countable,
+also in any countably closed forcing extension. In particular every
+loop has only countably many prefixes.
+\end{enumerate}
+\end{lemma}
+
+Here is how to read the third clause. A copy based at \(m\)
+is contained in each cone based in \(U\), and meets every other
+cone based at a prefix of \(a\) in precisely the smaller cone of \(b\).
+The fourth clause will allow us to work with just countably many
+subdiagrams once the levels have been minimized. The proof of the lemma is in
+Appendix~\ref{appendix}.
+
+Take pairwise disjoint ground sets \(I_h,S_h\), each of size
+\(\aleph_2\), for \(h\ge1\), and put \(I=\bigcup_h I_h\) and
+\(S=\bigcup_h S_h\). Write \(\lev(u)=h\) on \(I_h\cup S_h\).
+A diagram of level \(H\) on the index side is an injection
+\(r:T_H\to I\) sending each arrow to an index at its target level.
+For \(z:H\to h\) the subdiagram \(r_z:T_h\to I\) is
+\(r_z(x)=r(zx)\). Use the same definition on the marker side with
+\(S\) in place of \(I\).
+
+Let \(\D\) consist of pairs \(r=(r_I,r_S)\) of ground diagrams,
+ordered by extension in both coordinates. Thus \(r\le s\) means
+that each coordinate of \(s\) is a subdiagram of the corresponding
+coordinate of \(r\). The positions giving \(s\) inside \(r\) are
+unique, by looking at the identities. Write \(I(r),S(r)\) for
+the two ranges and \(D_r=I(r)\cup S(r)\). We use three consequences.
+\begin{itemize}
+\item Finitely many diagrams in one coordinate have a common extension
+if each pair is disjoint or meets exactly in a common subdiagram.
+Apply Lemma~\ref{geometry}(\ref{geommerge}) and fill all remaining
+positions with fresh labels. The prescribed identifications are valid
+because they are precisely equality of labels. Conversely, two
+subdiagrams of one diagram with nonempty intersection meet in the
+subdiagram at the join.
+\item One can extend a diagram to include any given ground set of at
+most \(\aleph_1\) labels of bounded levels. Amalgamate with a disjoint
+diagram of level higher than all the required levels, filled using
+the prescribed additional labels. One can also put a given diagram of
+level \(k\) at position \(e_k\) in a diagram of level \(k+1\).
+\item Any level-preserving injection of at most \(\aleph_1\) labels
+into labels on the same side extends to a permutation preserving each
+\(I_h,S_h\). Each unused complement has size \(\aleph_2\).
+\end{itemize}
+
+\section{The symmetric extension}\label{forcing}
+
+Independently of \(\D\), force with \(\R\) to add
+\[
+ a_u\subseteq\omega_1\quad(u\in I\cup S),\qquad
+ f(i,s)\in C_{\min(\lev(i),\lev(s))}\quad(i\in I,\ s\in S).
+\]
+A condition specifies countably many individual bits of the \(a_u\)
+and entries of \(f\), ordered by extension. This forcing is countably
+closed. In particular it adds no countable sequences of ground objects.
+The \(a_u\) are pairwise distinct, by using a fresh bit to distinguish
+any two. For each fixed \(i\) and level of markers, every possible
+entry occurs, by using fresh markers.
+
+Use the product \(\PP=\R\times\D\), with generics \(F\) for \(\R\)
+over \(V\) and \(G\) for the ground poset \(\D\) over \(V[F]\).
+Write \(\sigma[F]\) for the \(\D\)-name obtained by evaluating the
+first coordinate of a product name \(\sigma\). The restriction
+\(d\res r\) of \(d\in\R\) keeps the bits at labels in \(D_r\)
+and the entries on \(I(r)\times S(r)\). Use \(F\res r\) similarly
+for the generic data.
+
+\subsection{Symmetries and supports}
+
+Let \(B\) be the group of all permutations preserving each \(I_h\)
+and \(S_h\), acting by relabelling in both posets.
+Let \(A=\bigoplus_{i\in I} C_{\lev(i)}\) act by rotations. A rotation \(g\) fixes diagrams and all bits of
+the labels \(a_u\), and adds the reduction of \(g_i\) to each
+specified \(f(i,s)\). Together these give the ground semidirect
+product \(A\rtimes B\). For \(J\subseteq I\cup S\) of size at
+most \(\aleph_1\) and bounded levels, and a countable
+\(L\subseteq J\cap I\), use the subgroup
+\[
+              \G(J,L)=\{(g,\pi):g\res L=0,\ \pi\res J=\id\}.
+\]
+We call \((J,L)\) a support. These groups generate a normal filter
+of subgroups. Finite
+intersections correspond to unions of supports. Conjugation by
+permutations transports the support, and conjugation by a rotation
+adds zero on \(L\) since the permutation fixes \(L\).
+
+A name is symmetric if literally fixed by such a subgroup, and
+hereditarily symmetric if this holds recursively of its member
+names. Write \(\HS\) for these names. The symmetric extension
+theorem \cite[Theorem 2.7]{KS}, recalled in Appendix~\ref{symproof},
+gives the model
+\[
+                      N=\{\sigma^{F\times G}:\sigma\in\HS\}
+                       \models\ZF .
+\]
+All choices made below in \(V\) or \(V[F]\) use choice there.
+We shall construct names for the required matchings and check
+their symmetry. We use the ordinary forcing relation unless specified
+otherwise. For a name \(\sigma\) we use the usual recursive
+action \(\gamma\sigma=\{(\gamma\xi,\gamma u):(\xi,u)\in\sigma\}\).
+For \(\gamma\in A\rtimes B\) the identity
+\[
+                  (\gamma\sigma)^{\gamma F\times\gamma G}
+                       =\sigma^{F\times G}
+\]
+compares two presentations by generics.
+
+\paragraph{Why use diagrams?} With \(\R\) alone and
+these same supports, even the infinite set \(\{a_i:i\in I\}\)
+would admit no partition into pairs. Indeed, take an \(i\) above
+the support of a proposed pairing. In a condition specifying its
+partner \(a_j\), move \(i\) alone to a fresh index of the same
+level, keeping \(j\) fixed. The two conditions would be compatible,
+giving \(a_j\) two different partners. In \(\D\), moving one label of a diagram
+can destroy compatibility with the original diagram.
+
+\paragraph{Local names.}
+Call an \(\HS\) name \emph{local at \(r\)} if it is fixed by the
+permutations \(B_r=\fix_B(D_r)\). Every \(\HS\) name is local on
+a dense set of diagrams. If it is local at \(r\), rotations outside
+a countable subset of \(I(r)\) fix it. Indeed, an exceptional index
+outside \(I(r)\) can be moved by \(B_r\) off the original countable
+exceptional set, so rotations there also fix the name by conjugacy.
+Individual rotations suffice because \(A\) is a direct sum. Thus
+a rotation acts on a local name just by its restriction to \(I(r)\).
+This restriction commutes with \(B_r\), so the rotated name is
+again local there.
+
+\subsection{Two facts about local names}
+
+\begin{lemma}[Decision]\label{decision}
+In \(V[F]\), \(r\) decides every \(\D\)-forcing assertion with
+parameters \(\sigma[F]\) for product names local at \(r\).
+The decision depends only on \(F\res r\).
+\end{lemma}
+\begin{proof}
+Suppose \(s_0,s_1\le r\) force opposite answers. Take
+\(d_0,d_1\in F\) witnessing these decisions in the first forcing.
+Move \(s_1,d_1\) by a permutation in \(B_r\) so that off \(D_r\)
+their labels are disjoint from those of \(s_0,d_0\). The diagrams
+now meet precisely in \(r\) and amalgamate. The two conditions in
+\(\R\) are compatible, since even an entry with just one endpoint
+outside \(D_r\) has been moved away. Symmetry gives a contradiction.
+
+Moreover, if \(d\) forces in \(\R\) that \(r\) forces the assertion,
+so does \(d\res r\). Every extension of that restriction is compatible
+with some \(B_r\)-translate of \(d\), by moving the remaining labels
+away. All these translates witness the same decision.
+\end{proof}
+
+\begin{lemma}[Intersection]\label{intersection}
+Let \(s,t\le r\) meet exactly in \(r\) in each coordinate.
+Suppose \(\sigma,\tau\) are local at \(s,t\), respectively, and in
+\(V[F]\) some \(v\le s,t\) forces \(\sigma[F]=\tau[F]\).
+There is a name \(\eta\) local at \(r\), of name rank at most that
+of \(\sigma\), such that
+\[
+       s\forces_\D\eta[F]=\sigma[F],\qquad
+       t\forces_\D\eta[F]=\tau[F].
+\]
+\end{lemma}
+\begin{proof}
+Take \(d\in F\) witnessing the equality at \(v\), restricted to
+\(v\) by Lemma~\ref{decision}. Put \(c=(d\res s,s)\).
+Consider translates by \(B_r\) and rotations zero on \(I(r)\).
+We first show, allowing both generics to vary, that the values of
+any two translates of \(\sigma\) agree whenever the corresponding
+translates of \(c\) belong to the product generic.
+
+First suppose the two copies \(s_0,s_1\) of \(s\) meet exactly in
+\(r\). Let \((d',w)\) extend both translated conditions and force
+inequality. Place one copy \(t'\) of \(t\) over \(r\), fresh elsewhere
+relative to \(d',w\). Extend the placements \((s_j,t')\) to copies
+\(v_j\) of \(v\), using fresh labels for everything still unplaced.
+The intersections of \(w,v_0,v_1\) are respectively \(s_0,s_1,t'\)
+for the pairs \((w,v_0),(w,v_1),(v_0,v_1)\). They therefore
+amalgamate. The rotations prescribed on the two \(s_j\) can each be
+extended by zero on \(t'\), since they vanish on \(I(r)\).
+The two images of \(d\) agree on \(t'\), and each agrees with \(d'\)
+on its overlap \(s_j\). The images of \(\tau\) are literally equal
+by locality, since the placements and rotations agree on \(t\).
+The two transported equalities contradict the proposed inequality.
+For arbitrary overlap, extend any proposed counterexample by a third
+translate of \(c\), fresh off \(r\) relative to the counterexample.
+The case just proved compares each copy with this third one.
+
+Now mix these translates. For each translating \(\gamma\) and
+\((\xi,u)\in\sigma\), put \((\gamma\xi,w)\) into \(\eta\) for all
+\(w\le\gamma u,\gamma c\) in the product. The name has the desired
+rank and is fixed by the translating group. On \(I(r)\) we need
+only except the countably many indices occurring in \(d\) or
+exceptional for \(\sigma\), since the translations fix those indices
+and rotations commute. Thus \(\eta\in\HS\) and is local at \(r\).
+Whenever the original \(c\) is active, the union defining \(\eta\)
+gives exactly the value of \(\sigma\), by the agreement just proved.
+This gives the first assertion and equality with \(\tau[F]\) at
+\(v\). Decision at \(t\) gives the second assertion.
+\end{proof}
+
+\section{An infinite set that does not double}\label{negative}
+
+For \(i\in I_h\) and \(k\in C_h\) define
+\[
+   Y_{i,k}=\{a_s:s\in S_h,\ f(i,s)=k\},\qquad
+   x_{i,k}=(a_i,Y_{i,k}),\qquad
+   X_*=\{x_{i,k}:h\ge1,\ i\in I_h,\ k\in C_h\}.
+\]
+The \(x_{i,k}\) are distinct by density. The name of \(Y_{i,k}\)
+consists of
+\((\dot a_s,(d,r))\) for exactly those \(s\in S_h\) and conditions
+with \(d(i,s)=k\). The name of \(x_{i,k}\) therefore needs only
+the label \(i\) and a rotation exception at \(i\). A rotation sends this name to the
+one indexed by \(k+g_i\). Thus \(X_*\) and the successor map
+\(x_{i,k}\mapsto x_{i,k+1}\) have invariant names.
+
+For \(s\in S_n\), mark the points \(x_{i,k}\) with
+\(k\equiv f(i,s)\pmod{2^{\min(n,h)}}\). This subset has a name
+supported by \(s\) alone, since the two sides of the test translate
+together. When \(n=1\), pairing each marked point with its successor
+gives an oriented matching on \(X_*\).
+
+Suppose an injection \(2X_*\to X_*\) belongs to \(N\).
+Choose \(q\in G\) covering a support of its name and forcing the
+injection assertion over \(V[F]\). Let \(n\) be the level of \(q_S\).
+Choose \(i\in I_h\) with \(h\) above both \(n\) and the level of
+\(q_I\). Suppose a point over \(i\) in either copy maps to a point over \(j\ne i\). Take a common
+strengthening in \(G\) including \(i,j\) on the index side and
+forcing that edge. Restore its marker diagram to \(q_S\). This
+weaker condition still extends \(q\) and decides the edge by
+Lemma~\ref{decision}, since the point names require no markers.
+
+Rotation by \(2^n\) at \(i\) fixes all the generic data restricted
+to this last diagram pair. It fixes the function name since
+\(i\notin I(q)\), fixes the proposed output and changes the input. By symmetry and the
+restriction assertion of Lemma~\ref{decision}, the rotated edge
+is forced at the same \(F\), contradicting injectivity. Thus both
+copies of the fibre at \(i\) would inject into that same nonempty
+finite fibre. This proves \(\neg\DP\).
+
+
+\section{Where can an element be named?}\label{ideals}
+
+Fix \(\tau\in\HS\) with value \(X\). We must halve \(X\) whenever
+it is infinite. We work first in \(V[F]\), before choosing \(G\).
+All names used to represent elements will have name rank at most
+that of \(\tau\), so the candidates form a ground set.
+
+Choose \(p=(p_I,p_S)\) covering a support of \(\tau\), with rotation
+exceptions \(L\subseteq I(p)\). Take both coordinates of \(p\)
+at the same sufficiently high level \(n\). Choose \(q\) with
+\begin{equation}\label{step}
+                   p_I=(q_I)_{e_n},\qquad
+                   p_S=(q_S)_{e_n}.
+\end{equation}
+Pairs of this form occur densely, since we can first extend any given
+condition to a suitable \(p\), and then place it as indicated in \(q\).
+Thus below any member of \(G\) we can choose \(p,q\) together in
+\(G\). This uses density for the pair, with \(p\) free to vary.
+
+\subsection{Local representations}
+
+For \(r\le p\), put
+\[
+ X(r)=\{\sigma:\sigma\text{ is local at }r,\
+     \operatorname{rank}(\sigma)\le\operatorname{rank}(\tau),\
+     r\forces_\D\sigma[F]\in\tau[F]\}/{\sim_r},
+\]
+where \(\sigma\sim_r\sigma'\) means that \(r\) forces their equality
+after evaluation at \(F\). There are natural injections
+\(X(s)\to X(r)\) for \(r\le s\le p\), taking the same name.
+Injectivity follows from decision at \(s\). We identify these sets
+with their images whenever working in \(X(r)\). In a diagram generic
+containing \(p\), these sets for \(r\in G\) below \(p\) exhaust the
+elements of \(X\), since a member name occurring in \(\tau\) can
+be supported on a further diagram in \(G\). Evaluation is injective
+on each \(X(r)\), again by decision.
+
+For \(r\le s,t\le p\), the two subdiagrams \(s,t\) of \(r\) have a
+common subdiagram \(s\cap t\) given by intersecting their two ranges
+coordinatewise, since both contain \(p\). By Lemma~\ref{intersection}
+and decision of membership there,
+\begin{equation}\label{meet}
+                   X(s)\cap X(t)=X(s\cap t)
+                      \qquad\text{inside }X(r).
+\end{equation}
+We will need to decide many such tests at once. The tables of
+membership and equality for the ground lists of names on \(r\)
+and its subdiagrams extending \(p\) belong to \(V[F\res r]\).
+Indeed, by Lemma~\ref{decision} their entries are read off from
+the ground forcing relation using witnesses restricted to \(r\).
+An assertion with quantifiers bounded by these tables and ground
+sets is absolute between this extension and \(V[F]\). If true,
+it is witnessed by a single \(d\in F\) restricted to \(r\), by
+the forcing theorem for this factor of \(\R\). This applies even to
+the assertion that no name on a given ground list represents a
+particular element on a smaller diagram.
+
+\subsection{One ideal for each element}
+
+For \(r\le q\) and \(x\in X(r)\) define an ideal in \(\D\res q\)
+(the conditions extending \(q\)) by
+\begin{equation}\label{ideal}
+ \I(x,r)=\{t\le q:\ \exists s\ (r\le s\le q,\ t\le s,\ x\in X(s))\}.
+\end{equation}
+Thus we take the downward closure of the subdiagrams of \(r\)
+on which \(x\) can be represented. It is directed towards weaker
+conditions by \eqref{meet}. It is unchanged when \(r\) is strengthened.
+Indeed any representation on a subdiagram of a stronger condition
+can be intersected with \(r\) by \eqref{meet}.
+
+For an ideal \(\I\) obtained this way, the sets
+\[
+             X_{\I}(r)=\{x\in X(r):\I(x,r)=\I\}
+                         \qquad(r\in\I)
+\]
+are canonically identified. If \(r\le t\) are in \(\I\), any
+\(x\in X_{\I}(r)\) already belongs to \(X(t)\) by \eqref{ideal}.
+So the inclusion on these sets is bijective. Any finite family of
+conditions in \(\I\) has a common weaker condition there, making the
+identifications independent of the choice of comparison. Write
+\(X_{\I}\) for the resulting set. The largest ideal \(\D\res q\)
+gives precisely \(X(q)\).
+
+To see what an ideal looks like inside \(r\in\I\), write
+\[
+                 q_I=(r_I)_a,\qquad q_S=(r_S)_b .
+\]
+The positions of its subdiagrams in \(\I\) form a rectangle
+\begin{equation}\label{rectangle}
+            U\times W\ \subseteq\ \dn a\times\dn b .
+\end{equation}
+In fact one can test the two coordinates separately, keeping the
+other coordinate of \(r\) unchanged, and then use \eqref{meet}.
+Each factor is an ideal of prefixes, closed under joins.
+
+Now choose \(r\in\I\) with the sum of its two levels as small as
+possible. Write \(h,m\) for these levels. Both are at least \(n+1\). Any weaker condition in \(\I\)
+above \(r\) has these same levels, so both \(U,W\) consist entirely
+of loops. Lemma~\ref{geometry}(\ref{geomloops}) makes them countable.
+Thus \(\I\) has a cofinal sequence
+\[
+            r=r_0\le r_1\le\cdots
+\]
+of constant levels. Indeed there are just countably many conditions
+of \(\I\) above \(r\), and they are cofinal by directedness. Enumerate
+them and take successive common upper bounds in \(\I\).
+The sequence belongs to the ground by countable closure of \(\R\).
+Hence so does \(\I\), its downward closure. We may work with the
+fixed ground set of all such ideals, allowing empty \(X_{\I}\).
+We will use
+\[
+                  J=\bigcap_{r\in\I} I(r)
+                    =\bigcap_{j<\omega}I(r_j).
+\]
+
+\section{Multiplicities of rotation orbits}\label{multiplicity}
+
+For \(E\subseteq I\) write \(A_E=\bigoplus_{i\in E}C_{\lev(i)}\).
+Fix an ideal and a sequence of constant levels as above. We will
+match the elements of \(X_{\I}\) equivariantly for the group
+\begin{equation}\label{groupK}
+                       K=2^m A_{J\setminus L}.
+\end{equation}
+To see the action, take \(r=r_j\) and first use all rotations in
+\(2^m A_{I(r)\setminus L}\). They fix \(\tau\) and the generic
+data restricted to \(r\). Thus replacing a representative \(\sigma\)
+by \(g\sigma\) defines an action at the \emph{same} \(F\), by
+decision and symmetry. It preserves each test of representation at
+a subdiagram, where it acts by restriction. It therefore preserves
+\(X_{\I}(r)\), compatibly with the identifications above. Every
+rotation has finite support, so all its indices outside \(J\)
+disappear by some later term. Its action on \(X_{\I}\) is that
+of its restriction to \(J\).
+
+For brevity put \(K(r)=2^m A_{I(r)\setminus L}\).
+The stabilizer of a class in \(K(r)\) is determined by its intersection
+with the subgroup on the countably many exceptional indices of a
+representative. This subgroup is countable, so the intersection is a
+ground set by countable closure. Hence the full stabilizer is a ground
+set too. The assertion specifying it can be witnessed by one condition
+of \(\R\) on \(r\), as explained after \eqref{meet}. This is why we
+use finite rotations and allow countably many exceptions in a support.
+
+\subsection{Copying in one coordinate}
+
+\begin{lemma}\label{copy}
+Take \(r=r_j\) as above and \(x\in X_{\I}(r)\). Suppose \(x\)
+can no longer be represented when one coordinate of \(r\) is
+replaced by the corresponding coordinate of \(p\). Then \(X_{\I}(r)\)
+contains infinitely many distinct \(K\)-orbits. They can be taken
+with the same stabilizer as \(x\) if either
+\begin{enumerate}
+\item the replaced coordinate is the marker coordinate, or
+\item \(x\) is fixed by \(K\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Call the coordinate to be copied \(c\) and keep the other unchanged.
+Write \(r^-\) for \(r\) with \(r_c\) replaced by \(p_c\).
+Let \(q_c=(r_c)_t\), so \(p_c=(r_c)_{te_n}\). Let \(V_c\) be the factor \(U\) or \(W\)
+of \eqref{rectangle} for coordinate \(c\). It consists of loops.
+
+Apply Lemma~\ref{geometry}(\ref{geomcopy}) to \(t,e_n,V_c\).
+Each of the resulting loops \(v\) places a copy \((r_c)_v\) of
+\(r_c\) inside itself, fixing \(p_c\) pointwise because \(vte_n=te_n\).
+Realize this placement by a permutation \(\pi_v\) on that side alone.
+The diagrams \(\pi_v r\) intersect pairwise precisely in \(r^-\).
+They extend \(p\), and the permutations fix \(\tau\), although
+they can move \(q\).
+
+Choose a representative \(\sigma\) of \(x\). Take one \(d\in F\)
+restricted to \(r\) witnessing the following facts.
+\begin{enumerate}
+\item The name \(\sigma\) represents an element of \(X(r)\) which
+cannot be represented at \(r^-\).
+\item Its ideal of positions in the \emph{unchanged} coordinate is
+exactly the specified factor of \eqref{rectangle}, tested with
+\(r_c\) held fixed.
+\item Its stabilizer in \(K(r)\) is the specified subgroup.
+\end{enumerate}
+The second condition matters because moving the other coordinate
+can change the entries of \(f\) used to test these positions.
+
+For infinitely many distinct \(v\) we have \(\pi_v d\in F\).
+The conditions agree on the restriction to \(r^-\), which is in
+\(F\), and have disjoint domains elsewhere. Split the family of loops in the
+ground into countably many uncountable subfamilies. Below the common
+restriction, a countable condition can be extended to include a copy
+from any one of these subfamilies by avoiding its other coordinates.
+
+For each such \(v\), include the element represented by \(\pi_v\sigma\)
+on \(\pi_v r\) in \(X(r)\). Its ideal in the unchanged coordinate is
+as specified. Indeed any further representation obtained by shrinking
+that coordinate in \(r\) can be intersected with the copy by
+\eqref{meet}, so the second condition applies, and the converse
+follows by inclusion. In coordinate \(c\) the ideal is exactly
+\(V_c\). For \(z\in V_c\) the cone of \(z\) contains the copy, and
+for \(z\preceq t\) outside \(V_c\) the intersection is precisely
+the cone of \(te_n\). A representation at \(z\) would then give
+one at \(r^-\) by \eqref{meet}, contradicting the first condition. Thus the new element belongs to the
+same \(X_{\I}(r)\).
+
+Two copies cannot be in the same \(K\)-orbit. Even after rotation
+the two names are local on their respective copies, so equality
+would give a representation at \(r^-\) by \eqref{meet}.
+For a marker copy the permutation commutes with \(K(r)\), and
+the third condition preserves the stabilizer by injectivity of
+inclusion. For an index copy of a fixed point, the original point
+is fixed by all of \(K(r)\) by restriction to \(J\). The translated
+point is then fixed by all the corresponding rotations on the copy,
+since the permutation fixes \(L\). Rotations off the copy fix its
+name. This proves both stabilizer assertions.
+\end{proof}
+
+\subsection{The finite multiplicities}
+
+\begin{lemma}\label{many}
+If \(\I\ne\D\res q\), the number of \(K\)-orbits in \(X_{\I}\)
+with a given stabilizer is even or infinite.
+\end{lemma}
+\begin{proof}
+Take \(r=r_j\) as in Lemma~\ref{copy}. Suppose a stabilizer occurs
+on a positive finite number of orbits.
+No point with this stabilizer is fixed by \(K\). Indeed a point in
+a proper ideal must fail at least one of the two replacement tests
+of Lemma~\ref{copy}, since passing both would give a representation
+at \(p\) by \eqref{meet}, hence at \(q\). A fixed point would thus
+have infinitely many fixed companions.
+
+Also every point with this stabilizer can be represented at
+\((r_I,p_S)\), since failure on the marker side gives infinite
+multiplicity. Consequently \((r_I,q_S)\) belongs to the ideal. Every
+sufficiently late term of the cofinal sequence is above this condition
+and below \(q\), so its marker diagram is exactly \(q_S\).
+In particular \(m=n+1\).
+
+Whether an element is representable using \(p_S\) is independent
+of the chosen term, by \eqref{meet}. On this part we have the
+larger action
+\[
+                       H=2^n A_{J\setminus L},\qquad K=2H .
+\]
+Indeed on \((r_I,p_S)\) the indicated rotations preserve the
+restricted data. The index ideal can be tested there by intersecting
+with \((r_I,p_S)\) in \eqref{meet}. Thus the action preserves this
+part of \(X_{\I}\), independently of the term of the sequence,
+and restricts to the original \(K\)-action. It preserves the given
+\(K\)-stabilizer by commutativity. Each of its orbits on the points
+under consideration is nonsingleton and \(2^h H=0\). By the group
+calculation in the introduction each contributes an even number of
+\(K\)-orbits, since the total in question is finite.
+\end{proof}
+
+\subsection{The largest ideal}
+
+Whenever \(X\) is infinite, we may arrange that \(p,q\in G\) as
+in \eqref{step} have \(X(q)\) infinite. Start with any such pair
+in \(G\). If \(X(q)\) is finite, some \(r\in G\) extending \(q\)
+represents a member outside \(X(q)\). Its ideal is proper. A
+sufficiently late term \(t\) of a cofinal sequence in that ideal
+is weaker than \(r\), hence in \(G\). At least one replacement
+test fails there, so \(X(t)\) is infinite by Lemma~\ref{copy}.
+Choose a fresh pair as in \eqref{step} in \(G\) below \(t\) by
+density, keeping the same support of \(\tau\). Now \(X(q)\) is
+infinite by the inclusions.
+
+For the largest ideal we can use the constant sequence \(q\).
+Here \(K\) is trivial since both levels of \(q\) are \(n+1\). Its unique possible
+stabilizer therefore has infinite multiplicity if \(X(q)\) is
+infinite. For fixed \(p,q\) the rule below is to be defined for
+every \(F\). If \(X(q)\) is finite we simply take the empty graph
+for that \(F\). Henceforth assume \(X(q)\) is infinite.
+
+\section{Choosing the matchings simultaneously}\label{assembly}
+
+At this point it would be easy to match the orbits in \(V[F]\).
+The issue is to do it so that the result has a symmetric name.
+Fix \(p,q,L\) as above and put \(\G_q=\G(D_q,L)\). For
+\(\gamma=(g,\pi)\in\G_q\), transport from \(F\) to \(\gamma F\)
+is given by
+\[
+             [\sigma]_r\longmapsto [\gamma\sigma]_{\pi r}.
+\]
+This follows from symmetry and locality. It sends \(X_{\I}\) to
+\(X_{\pi\I}\), and intertwines the rotation groups via relabelling
+by \(\pi\). The levels \(h,m\) on a cofinal sequence are intrinsic
+to the ideal, being the least levels attained there.
+
+\begin{lemma}\label{codes}
+In \(V[F]\) one can well-order the diagonal \(K\)-orbits on
+\(X_{\I}\times X_{\I}\), for every \(\I\), by a rule using fixed
+ground parameters which is preserved by transport under \(\G_q\).
+\end{lemma}
+\begin{proof}
+We will record a pair of names together with enough entries of
+\(f\) to determine the pair up to simultaneous rotation by \(K\).
+First we need to compare different labellings of the same sequence
+of diagrams.
+
+\paragraph{Comparing cofinal sequences.}
+Choose in the ground a representative \(\I_0\) of each orbit of
+ideals under \(B_q\), and a cofinal sequence \((r_j)\) there of
+constant levels \(h,m\). For \(\I\) in this orbit consider all
+sequences \((\pi r_j)\) with \(\pi\in B_q\) and \(\pi\I_0=\I\).
+Only countably many occur up to eventual equality.
+
+Indeed fix one of them, \((t_j)\). Every other sequence has some
+term \(\pi r_j\) above \(t_0\) by cofinality. There are just
+countably many such conditions by the minimal-level argument of
+Section~\ref{ideals}. This term and its index \(j\) determine the
+entire subsequent sequence, since all later terms are at prescribed
+positions in \(r_j\) before relabelling.
+
+Let \(u_j,v_j\) be the labels at the two identity arrows of \(r_j\).
+For each \(\pi\) as above, consider
+\begin{equation}\label{roots}
+       \bigl(a_{\pi u_j}\res\alpha,\ a_{\pi v_j}\res\alpha\bigr)_{j<\omega}
+                   \qquad(\alpha<\omega_1).
+\end{equation}
+Different eventual classes of sequences have different pairs of
+root labels at all sufficiently late terms. In fact both sequences
+are eventually subdiagrams of \(t_0\), where the root labels determine
+the subdiagrams uniquely, and agreement at one term implies agreement
+thereafter. Since the \(a_u\) are distinct and there are countably
+many classes, some \(\alpha<\omega_1\) distinguishes the classes by
+\eqref{roots} modulo eventual equality. Take one sequence per class
+and bound the first distinguishing bits for all pairs at all terms
+where their roots differ. Use the \emph{least} such separating
+\(\alpha\). This choice is preserved by transport, since relabelling
+moves the generic labels with their indices.
+
+\paragraph{Recording simultaneous rotations.}
+For a pair of local names \(\boldsymbol\sigma\) at \(r_j\), let
+\(E\subseteq I(r_j)\setminus L\) consist of the indices where some
+individual rotation changes at least one name literally. This is
+countable and unchanged on rotating the names. For a vector
+\(z\in\prod_{i\in E} C_{\min(\lev(i),m)}\) use the ground orbit
+\begin{equation}\label{rotcode}
+       [\boldsymbol\sigma,z]=
+       \{(g\boldsymbol\sigma,z+\bar g):g\in A_E\},
+\end{equation}
+where \(\bar g\) denotes coordinatewise reduction. The same \(g\)
+acts on both names.
+
+Fix a pair \((x,y)\in X_{\I}^2\). Choose any \(\pi\) as above
+and for each \(j\) any pair of representative names at \(\pi r_j\)
+for \(x,y\). Pull them back by \(\pi^{-1}\) to obtain
+\(\boldsymbol\sigma_j\) at \(r_j\). For its exceptional set \(E_j\)
+read the actual marker values
+\[
+                   z_j=\bigl(f(\pi i,\pi v_j):i\in E_j\bigr).
+\]
+A code for the pair consists of \(\alpha\), the sequence \eqref{roots},
+and the sequence \(([\boldsymbol\sigma_j,z_j])_{j<\omega}\).
+These are ground objects. Each vector and each countable initial
+segment of a label is ground by countable closure, and so is the
+sequence of all these data. The rank bound on names gives a ground
+set of possible codes.
+
+If two pairs have a common code, the sequences of diagrams agree
+eventually by \eqref{roots}. At a common late term their placements
+agree on every label of \(r_j\), hence act identically on names
+local there. Equality in \eqref{rotcode} gives
+the same exceptional set and hence the same actual vector \(z_j\).
+The rotation relating the two pairs of names must therefore reduce
+to zero there, so it is divisible by \(2^m\) at every exceptional
+index. Pushing it forward to the common diagram and restricting to
+\(J\) as in \eqref{groupK} gives a single element of \(K\) taking
+one pair to the other.
+
+Finally, transport by a permutation \(\lambda\in B_q\) replaces
+\(\pi\) by \(\lambda\pi\) and leaves the pulled-back names and
+readings unchanged. Transport by an allowed rotation changes the
+pulled-back names and their readings by just the simultaneous action
+in \eqref{rotcode}. Outside \(E_j\) it fixes the names. Thus
+transport preserves the set of possible codes, in both directions.
+Order the diagonal orbits by the least code of any of their members
+in a fixed ground well-order. Within each \(X_{\I}^2\) every orbit has a code and
+no code belongs to two orbits. This proves the lemma.
+\end{proof}
+
+\subsection{From orbits to edges}
+
+Using pairs \((x,x)\) gives a well-order on the \(K\)-orbits in
+\(X_{\I}\) as well. Since \(K\) is abelian, the point stabilizer is
+constant on an orbit. Within each stabilizer class, pair the orbits
+using their order, designating a first and a second orbit. This is
+possible by Lemma~\ref{many} and the treatment of \(X(q)\).
+The rule can be fixed on order types. For a finite even ordinal pair
+successive terms, and for an infinite ordinal first absorb its finite
+final segment into the initial \(\omega\), then pair by parity of the
+finite remainder in the resulting limit ordinal.
+
+For two orbits \(O,O'\) paired in this order, take the least diagonal
+orbit in \(O\times O'\) in the order of Lemma~\ref{codes}.
+It is the graph of an equivariant bijection. Indeed if \((x,y)\)
+belongs to it, the assignment \(gx\mapsto gy\) is well defined
+and one-to-one because the two stabilizers agree. It is onto by
+transitivity on \(O'\). This explains
+why the code in \eqref{rotcode} must rotate both names together.
+We now have an oriented matching on each \(X_{\I}\) preserved by
+transport, and hence matching rules on every \(X(r)\), \(r\le q\),
+compatible with inclusion.
+
+\subsection{A name in the symmetric model}
+
+Let \(\Phi(F,r,\sigma,\sigma')\) assert that the indicated local
+names represent an ordered edge in \(X(r)\) by this rule. This is
+a first-order test in \(V[F]\) using only fixed ground sets as
+additional parameters. Use the product name
+\begin{equation}\label{graph}
+ \left\{\bigl(\bpair{\sigma}{\sigma'},(d,r)\bigr):
+      r\le q,\quad d\forces_\R\Phi(\dot F,r,\sigma,\sigma')\right\},
+\end{equation}
+where the bullet denotes the usual name of an ordered pair and we
+range over the specified ground set of local names. The test uses
+ground names as codes. In particular transport gives
+\[
+ d\forces_\R\Phi(\dot F,r,\sigma,\sigma')\quad\Longleftrightarrow\quad
+ \gamma d\forces_\R\Phi(\dot F,\gamma r,\gamma\sigma,\gamma\sigma')
+                   \qquad(\gamma\in\G_q).
+\]
+To check the forward implication, at a generic \(F'\) containing
+\(\gamma d\) apply the rule first at \(\gamma^{-1}F'\) and then
+transport. The reverse uses \(\gamma^{-1}\). The ground codes on
+the right are explicitly reindexed, since the action fixes check
+names. Thus \eqref{graph} is literally fixed by \(\G_q\), and its
+member names are hereditarily symmetric.
+
+For \(q\in G\) with \(X(q)\) infinite, the truth lemma gives every
+edge at each \(r\in G\) below \(q\). On a common strengthening two
+representations of the same actual element agree by decision, and
+their matching partners and sides agree by \eqref{ideal}. Every
+element is represented. Hence \eqref{graph} evaluates to an oriented
+matching on \(X\) in \(N\). This proves \(\HP\) for sets of arbitrary
+rank. The choice of support and of a matching was made separately
+for each input name.
+
+\section{The consistency conclusion}\label{end}
+
+There are no new countable sequences of ordinals in \(N\). For a
+name of such a sequence, take a supporting diagram in \(G\) forcing
+that it is an ordinal sequence over \(V[F]\). For each term this
+diagram decides equality with its actual ordinal value by
+Lemma~\ref{decision}. The forcing relation thus recovers the sequence
+in \(V[F]\), and countable closure puts it in \(V\). In particular
+the reals and \(\omega_1\) are unchanged, so \(\CH\) holds in \(N\).
+
+All arguments with generics above express set-forcing assertions over
+\(\ZFC+\CH\). For clarity, the consistency implication does not assume
+a transitive model of this theory. One may start with any countable
+model, take an externally generic filter meeting its dense sets, and
+use the quotient of its internal names by equality forced by a
+condition of the filter. Membership is interpreted in the same way.
+Restricting to the internal hereditarily symmetric names gives the
+symmetric model by the symmetric forcing theorem, formula by formula
+\cite[Sections 8.3--8.5]{PP}. In particular the interpretation uses
+no external recursion on a possibly ill-founded membership relation.
+The assertion that a given graph is a matching, or is an injection
+between the specified sets, is absolute to the symmetric model
+containing the objects. The constructible universe gives the
+consistency of \(\ZFC+\CH\) from that of \(\ZF\). This completes
+the proof of Theorem~\ref{main}.
+
+\paragraph{Relation to the positive argument on MathOverflow.}
+Holo's argument \cite{Holo} uses countable choice and a transversal
+for eventual equality on \(2^\omega\). Countable choice can fail
+even when \(\DP\) holds, as in Sageev's model
+\cite[Lemmas 9.30 and 10.60]{Sageev}. In our model a well-order
+of the reals gives the transversal, but the sequence
+\(\bigl(\{a_s:s\in S_h\}\bigr)_{h\ge1}\) has no choice function.
+Indeed, take a supporting diagram for a proposed choice and a level
+above its support. Strengthen to decide the chosen label there.
+Move that label and all other labels of the condition outside the
+supporting diagram to fresh places, fixing the diagram. The two
+conditions are compatible by amalgamation and give different values
+to the same choice. More directly, the argument in
+Section~\ref{negative} applies to every map in any \emph{one sequence}
+of injective self-maps of \(X_*\), with a common level bound.
+A sequence of bijections \(X_j\cong 2X_{j+1}\), \(X_0=X_*\),
+would give such maps. For its \(j\)th map compose the first
+\(j+1\) bijections to identify \(X_*\) with
+\(\{0,1\}^{j+1}\times X_{j+1}\), flip bit \(j\), and return by
+the inverse. Flipping different bits gives distinct images of
+each point, as is seen by comparing any two maps in the longer
+product. This is impossible on a sufficiently high finite cycle.
+
+\clearpage
+\appendix
+\section{Construction of the diagrams}\label{appendix}
+
+We prove Lemma~\ref{geometry} by a variant of \cite[Section 2]{PP}.
+New arrows amalgamating diagrams always go strictly down in level.
+The relation \(mb=b\) also ends below its starting level. These two
+choices simplify the normal forms. Working in countable stages will
+let us prove countability of the loop ideals by closing one stage
+under witnesses.
+
+Start with the free category on the \(e_k:k+1\to k\).
+Maintain left cancellation, the condition on identities and conditional
+joins. Each extension preserves comparisons of old arrows and their
+right factors, as well as joins and disjointness of old cones. We can
+therefore take unions at limits. We describe the two successor operations.
+In the description of one operation the old arrows are those in the
+category \(M\) at its start.
+
+\subsection{Amalgamating a finite family}
+
+Given a prescription as in clause~\ref{geommerge}, form the indicated
+quotient \(D\) of the disjoint union of the copies of the old \(T_{h_i}\).
+Write \([i,y]\) for the image of \(y\) in copy \(i\). Each copy embeds,
+and appending old arrows on the right is well defined. In the prefix
+order on \(D\) each cone stays in any copy containing its root.
+Two cones in \(D\) are disjoint or meet in a cone. For roots in
+different copies, first intersect each cone with the prescribed
+overlap in its own copy. Each intersection, if nonempty, is a cone
+by the old join property. Identify the overlap with its common
+continuation diagram and intersect the resulting two cones there.
+
+Adjoin arrows \(l_i:H\to h_i\), where \(H>\max_i h_i\), with the
+relations \(l_i a_{ij}=l_j a_{ji}\) for the prescribed overlaps.
+A word contains at most one new arrow since levels never increase.
+Thus the new arrows have unique descriptions
+\[
+                         (x,[i,y])\quad\text{for }x l_i y,
+                    \qquad x\text{ ending at }H.
+\]
+Indeed the relations affect just the displayed class. Multiplication
+on the left changes \(x\) and on the right advances the class in
+\(D\). This proves cancellation, since continuation within any one
+copy is injective. No new arrow divides an old one. Two new arrows
+can meet only with the same \(x\), and then one takes the join in
+\(D\). An old arrow divides a new one exactly when it divides \(x\),
+and otherwise their cones are disjoint. This proves all the required
+preservation assertions.
+
+\subsection{Inserting a copy}
+
+Fix \(a:H\to k+1\), \(b=ae_k\), and a nondecreasing sequence of loop
+prefixes \(1_H=n_0\preceq n_1\preceq\cdots\preceq a\).
+Write \(n_i d_i=n_{i+1}\) and \(n_i c_i=a\), so
+\(d_i c_{i+1}=c_i\). Adjoin loops \(p_i\) at \(H\) subject to
+\begin{equation}\label{relations}
+              p_i=d_i p_{i+1},\qquad p_i b=c_i e_k .
+\end{equation}
+We want \(m=p_0\). Evidently \(n_i p_i=m\) and \(mb=b\).
+We check exactly what else these relations imply.
+
+\paragraph{Normal forms.}
+An old arrow \(x\) ending at \(H\) followed by \(p_i\) is represented
+by the letter \([x,i]\) in the direct limit of the maps
+\(x\mapsto xd_i\). Two letters are equal if their old coefficients
+agree at some common later stage. In particular the action on
+letters by an old left multiplier is injective, by cancellation at
+that stage. For a letter \(s=[x,i]\) put
+\[
+                       k_s=xc_i,\qquad h_s=k_s e_k .
+\]
+Both are well defined since \(d_i c_{i+1}=c_i\), and both commute
+with old left multiplication.
+If \(s=ut\) for an old arrow \(u\) and a letter \(t\), then
+\(u\preceq k_s\).
+
+Modulo only the first relations in \eqref{relations}, the normal
+forms are composable strings of letters followed by an old arrow,
+possibly an identity. This follows by grouping each old factor with
+the following \(p_i\). The second relations reduce
+\[
+                          s(bu)\longmapsto h_s u .
+\]
+Since \(b\) ends at \(k<H\), no new generator can follow \(b\).
+Thus the only possible reduction is at the last letter and the
+terminal old arrow. It is unique by left cancellation and removes
+one letter. This gives unique reduced forms. Indeed the displayed
+rule in any word context is exactly the second relation after
+grouping, as all factors to its right must be old. Either direction
+of a defining relation therefore leaves the reduced form unchanged.
+
+Old left multipliers act injectively on reduced forms. Multiplication
+on the left by a letter \(s\) prepends it unless the input is \(bu\)
+with \(u\) old, in which case the result is the old arrow \(h_su\).
+These alternatives have disjoint ranges and are each injective.
+This proves left cancellation. A product that consumes the first
+letter drops level, so cannot be an identity. Old comparisons and
+their right factors are preserved.
+
+\paragraph{Cones.}
+Let \(B_s\) be the set of reduced words beginning with letter \(s\).
+The old divisors of every member of \(B_s\) form the same ideal
+\[
+ P_s=\{u:s=ut\text{ for some letter }t\}\ \subseteq\ \dn k_s .
+\]
+To see join closure, pass to a common stage where two such divisors
+divide the same coefficient, and take their old join there.
+This also proves that old joins and disjointness are preserved.
+
+For \(w=sY\) in \(B_s\), right multiplication either leaves the
+first letter intact or gives an old arrow. Indeed reductions proceed
+from the right, so consuming the first letter consumes all new
+letters. We claim that if \(w\) has any old extension then it has
+a least one \(g(w)\), and
+\begin{equation}\label{exit}
+             k_s\prec h_s\preceq g(w),\qquad
+             \text{all extensions of \(g(w)\) are old}.
+\end{equation}
+To consume \(s\) the suffix must become a multiple of \(b\), hence
+old. If \(Y\) is old, intersect its cone with that of \(b\) by the
+old join. If \(Y\) is new, use induction on the number of letters
+to replace \(Y\) in this calculation by \(g(Y)\), with an empty
+intersection if this does not exist. A nonempty intersection is the
+cone of an old \(bu\). Multiplication by \(s\) gives precisely the
+cone of \(g(w)=h_su\). Every arrow in this cone is old since
+\(h_s\) ends below \(H\). This proves \eqref{exit}.
+
+We can now calculate all joins. With the same first letter cancel
+it and use induction on the suffixes. For an old \(x\) and
+\(w\in B_s\), either \(x\in P_s\) and \(x\preceq w\), or a common
+extension must be old, and we take the join of \(x\) and \(g(w)\).
+For different first letters any common extension must again be old,
+so we take the join of the two least old extensions. In these rules a
+missing least old extension or required join means disjointness.
+
+\paragraph{The prescribed intersections.}
+For \(m=[1_H,0]\) with terminal identity, the old divisors are
+exactly the old prefixes of the \(n_i\), by the direct limit.
+Its least old extension is \(b\), which does not divide \(a\).
+A new divisor \(z\) of \(a\) has \(g(z)\preceq a\), so lies in a
+different block from \(m\). It cannot divide \(m\), and its join
+with \(m\) is \(b\). Thus in the enlarged category
+\begin{equation}\label{profile}
+ \dn m\cap\dn a=\bigcup_i\dn n_i,\qquad
+ z\vee m=b\quad(z\preceq a,\ z\npreceq m).
+\end{equation}
+These assertions persist. In any later insertion, a new \(z\preceq a\)
+divides the now old \(m\) exactly when \(g(z)\) does. If so,
+\(g(z)\) divides some \(n_i\). Otherwise \(m\npreceq z\), since
+\(m\npreceq a\), and the join is \(g(z)\vee m=b\).
+Amalgamations add no new divisors of old arrows. Two insertions for
+the same data give loops with join \(b\), since the earlier loop
+does not divide \(a\) and so is not an old divisor of the later one.
+
+\subsection{The recursion and its countable stages}
+
+Perform \(\omega_1\) individual operations, writing \(M_\alpha\)
+for the category at stage \(\alpha\), continuously at limits. Each
+stage is countable by the normal forms. Schedule every finite
+amalgamation and every insertion with a countable sequence of
+parameters, repeating each request unboundedly often. Here are
+details of the bookkeeping. Code the arrows as they appear by
+distinct ordinals below \(\omega_1\). Under \(\CH\) there are only
+\(\aleph_1\) possible countable lists of codes. List the requests
+with unbounded repetitions and execute one whenever its parameters
+are present and the request is valid. For amalgamations, validity is
+unchanged by passage to a later stage. In testing transitivity in
+three copies, take the join of the two overlap positions in the middle
+copy. The two induced identifications need only agree at this join,
+as all other tests follow by right multiplication. The join, its
+right factors, and disjointness are preserved. The same reasoning
+preserves the exact overlaps already constructed. A single-copy
+amalgamation repeated often supplies \(\aleph_1\) arrows \(H\to h\)
+for every \(H>h\).
+
+\paragraph{Countability of the loop ideals.}
+Work in the ground or any \(\omega_1\)-preserving forcing extension.
+Let \(U\subseteq\dn a\) be an ideal consisting of loops.
+Choose a countable stage \(M_\alpha\) containing \(a\) such that
+every \(t\in M_\alpha\) bounding \(U\cap M_\alpha\) already bounds
+\(U\). To do so, at each of countably many steps pass to a stage
+including a witness \(w\in U\) with \(w\npreceq t\) for each
+current \(t\) which does not bound \(U\), and take the union.
+
+Suppose \(x\in U\setminus M_\alpha\). It first appears at an
+insertion, since \(x\preceq a\). For every \(t\in U\cap M_\alpha\),
+the join \(x\vee t\) is a loop in \(U\). At that insertion it
+must keep the first letter of \(x\), since consuming the first
+letter drops level. All words with that first letter have the
+same old divisors. Hence \(t\preceq x\).
+
+Let \(v\) be the least extension of \(x\) in \(M_\alpha\).
+It exists by repeatedly taking the least old extension \(g\) at
+the stage an arrow first appears, until reaching \(M_\alpha\).
+At each step \(a\) is an upper bound, and the stage of first
+appearance strictly decreases. Now choose \(y\prec v\) bounding
+\(U\cap M_\alpha\) which appeared as early as possible. There is
+such a candidate, namely \(x\). We cannot have \(y\in M_\alpha\),
+for then \(y\) would bound all of \(U\), contrary to minimality of
+\(v\). At the insertion where \(y\) first appears, say \(y\in B_s\),
+we have \(k_s\prec g(y)\preceq v\) by \eqref{exit}. But \(k_s\)
+bounds every old divisor of \(y\), hence also \(U\cap M_\alpha\),
+and appeared earlier. This contradiction proves \(U\subseteq M_\alpha\),
+as required in clause~\ref{geomloops}.
+
+
+Finally in the ground, enumerate any ideal required in
+clause~\ref{geomcopy} and take successive finite joins, starting
+with the identity. This gives the cofinal sequence used in
+\eqref{relations}. Its parameters are present by some countable stage.
+The repeated insertions and \eqref{profile} prove that clause, completing
+the proof of Lemma~\ref{geometry}.
+
+
+\clearpage
+\section{The symmetric model theorem used here}\label{symproof}
+
+We recall the standard argument \cite{KS} to make explicit the
+all-ranks assertion used in Section~\ref{forcing}. Assume the ordinary
+forcing theorem. For a set forcing \(\PP\), a group of automorphisms
+and a normal filter of subgroups, form \(\HS\) as in that section.
+Take Boolean values in the regular open completion of \(\PP\),
+using the usual atomic values and Boolean connectives, and put
+\[
+ \|\exists x\,\varphi(x,\vec\tau)\|_s
+     =\bigvee\{\|\varphi(\sigma,\vec\tau)\|_s:\sigma\in\HS\}.
+\]
+This is a set of Boolean values by Separation, formula by formula.
+The values commute with automorphisms by induction, since normality
+makes \(\HS\) invariant. The truth lemma for the interpretation
+on \(\HS\) follows by the same induction. For the existential step
+a generic ultrafilter containing the join meets the ground set of
+values, by density below the join.
+
+This interpretation is closed under membership inside the ordinary
+extension, since members of a name's value are represented by its
+member names. Thus Extensionality and Foundation hold and the
+check names give Infinity and the empty set. Pairing and Union use
+the usual names, fixed by the common stabilizer of the parameters.
+In posets without a maximum, use all conditions wherever a canonical
+name would use the maximum.
+For Separation from the value of \(\tau\), take all pairs
+\((\xi,p)\) such that \(\xi\) is a member name of \(\tau\) and
+\[
+                    p\le\|\xi\in\tau\land\varphi(\xi,\vec\tau)\|_s .
+\]
+Here we identify a condition with its Boolean image in inequalities.
+This name is fixed by the common stabilizer of the parameters and
+has only hereditarily symmetric members.
+
+For every ordinal \(\beta\), the values of all \(\HS\) names of
+name rank below \(\beta\) form a set in the interpretation. Use all
+these names with all conditions, an invariant name. Every subset
+of the value of \(\tau\) belonging to the interpretation has a
+representative of rank at most that of \(\tau\), by the Separation
+construction with the subset as parameter. Separating the subsets
+from a sufficiently large rank bound gives Power Set.
+
+Finally, for each member name \(\xi\) of \(\tau\) and each Boolean
+value \(b\) attained as \(\|\varphi(\xi,\sigma,\vec\tau)\|_s\)
+for some \(\sigma\in\HS\), take the least rank of such a \(\sigma\).
+There are set many ranks, so one ordinal bounds them strictly.
+If \(\varphi\) defines a function on the value of \(\tau\) in the
+interpretation, every output belongs to the set given by this
+bound, since replacing a witness by one with the same Boolean value
+preserves truth. Separation gives the range. This proves Replacement
+and completes the verification of \(\ZF\).
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{MO}
+jiahui,
+\href{https://mathoverflow.net/q/516973}{\emph{If every infinite
+cardinal is divisible by \(2\), must every infinite cardinal
+\(\kappa\) satisfy \(2\kappa=\kappa\)?}}
+MathOverflow, question 516973, 2026.
+
+\bibitem{HH}
+J.~D. Halpern and Paul E. Howard,
+\href{https://doi.org/10.1090/S0002-9939-1970-0268034-9}{\emph{Cardinals
+\(m\) such that \(2m=m\)}},
+Proc. Amer. Math. Soc. \textbf{26} (1970), 487--490.
+
+\bibitem{Tachtsis}
+E. Tachtsis,
+\href{https://doi.org/10.1007/s10474-018-0869-9}{\emph{On the existence
+of permutations of infinite sets without fixed points in set theory
+without choice}}, Acta Math. Hungar. \textbf{157} (2019), 281--300.
+
+\bibitem{Holo}
+Holo,
+\href{https://mathoverflow.net/a/518059}{\emph{Answer to question
+516973}}, MathOverflow, 2026.
+
+\bibitem{Sageev}
+Gershon Sageev,
+\href{https://doi.org/10.1016/0003-4843(75)90002-9}{\emph{An independence
+result concerning the axiom of choice}},
+Ann. Math. Logic \textbf{8} (1975), 1--184.
+
+\bibitem{KS}
+Asaf Karagila and Jonathan Schilhan,
+\href{https://arxiv.org/abs/2602.17338v1}{\emph{Towards a theory of
+symmetric extensions}}, arXiv:2602.17338v1, 2026.
+
+\bibitem{PP}
+OpenAI,
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/partition-principle-without-choice.pdf}{\emph{The Partition Principle does not imply Choice}},
+preprint, 24 September 2026.
+
+\end{thebibliography}
+\endgroup
+\end{document}
