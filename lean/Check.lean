@@ -38,3 +38,11 @@ run_cmd do
 
 -- This failure explains why the final proof works with individual conditions.
 #print axioms Halving.Diagrams.Levels.localGeometry_not_hasOrbitFamilies
+
+-- The CH strengthening and the direct answer to MathOverflow 516973.
+#check Halving.Model.full_consistency
+#print axioms Halving.Model.full_consistency
+#check Halving.Model.not_provable
+#print axioms Halving.Model.not_provable
+#check Halving.Model.exists_countable_model
+#print axioms Halving.Model.exists_countable_model

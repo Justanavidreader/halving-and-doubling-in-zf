@@ -21,9 +21,10 @@
 \newcommand{\G}{\mathcal G}
 \newcommand{\I}{\mathcal I}
 \newcommand{\HS}{\mathrm{HS}}
-\newcommand{\fix}{\operatorname{Fix}}
-\newcommand{\Con}{\operatorname{Con}}
-\newcommand{\lev}{\operatorname{lev}}
+\DeclareMathOperator{\fix}{Fix}
+\DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\lev}{lev}
+\DeclareMathOperator{\namerank}{rank}
 \newcommand{\res}{\mathbin{\upharpoonright}}
 \newcommand{\dn}{\mathord{\downarrow}}
 \newcommand{\forces}{\Vdash}
@@ -436,7 +437,7 @@ Thus below any member of \(G\) we can choose \(p,q\) together in
 For \(r\le p\), put
 \[
  X(r)=\{\sigma:\sigma\text{ is local at }r,\
-     \operatorname{rank}(\sigma)\le\operatorname{rank}(\tau),\
+     \namerank(\sigma)\le\namerank(\tau),\
      r\forces_\D\sigma[F]\in\tau[F]\}/{\sim_r},
 \]
 where \(\sigma\sim_r\sigma'\) means that \(r\) forces their equality
@@ -510,7 +511,9 @@ Each factor is an ideal of prefixes, closed under joins.
 Now choose \(r\in\I\) with the sum of its two levels as small as
 possible. Write \(h,m\) for these levels. Both are at least \(n+1\). Any weaker condition in \(\I\)
 above \(r\) has these same levels, so both \(U,W\) consist entirely
-of loops. Lemma~\ref{geometry}(\ref{geomloops}) makes them countable.
+of loops. In fact each level is minimal separately. For any \(s\in\I\)
+take a common weaker condition in \(\I\) above \(r,s\). Its levels
+are \(h,m\), and neither exceeds the corresponding level of \(s\). Lemma~\ref{geometry}(\ref{geomloops}) makes them countable.
 Thus \(\I\) has a cofinal sequence
 \[
             r=r_0\le r_1\le\cdots
@@ -597,10 +600,10 @@ can change the entries of \(f\) used to test these positions.
 
 For infinitely many distinct \(v\) we have \(\pi_v d\in F\).
 The conditions agree on the restriction to \(r^-\), which is in
-\(F\), and have disjoint domains elsewhere. Split the family of loops in the
-ground into countably many uncountable subfamilies. Below the common
-restriction, a countable condition can be extended to include a copy
-from any one of these subfamilies by avoiding its other coordinates.
+\(F\), and have disjoint domains elsewhere. For each \(k<\omega\), conditions
+extending \(k\) copies with distinct indices are dense below the
+common restriction. At each step a countable condition can conflict
+with at most countably many copies, leaving an unused index.
 
 For each such \(v\), include the element represented by \(\pi_v\sigma\)
 on \(\pi_v r\) in \(X(r)\). Its ideal in the unchanged coordinate is

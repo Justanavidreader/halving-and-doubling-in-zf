@@ -5,25 +5,27 @@
 Suppose every infinite set splits into two equinumerous parts. Must each
 infinite set split into two copies of itself?
 
-The manuscript proposes a **negative answer**. Write $P$ for the first
-statement and $Q$ for the second. The proposed result is
+**No.** Write $P$ for universal halving and $Q$ for universal doubling.
+The paper proves the following relative consistency result.
 
 $$
 \mathrm{Con}(\mathrm{ZF}) \Longrightarrow \mathrm{Con}(\mathrm{ZF}+\mathrm{CH}+P+\neg Q).
 $$
+
+The [Lean formalization](lean/README.md) gives both a
+[nonprovability theorem and a countable model](lean/Halving/Answer.lean).
+The [full consistency theorem](lean/Halving/CH.lean) has no additional
+hypotheses in Lean. The [guide](lean/README.md#guide-to-the-paper-and-the-code)
+maps the paper to the code and explains differences between the proofs.
 
 The witness is a union of finite cycles of unbounded power-of-two
 lengths. The main challenge is to split **every** infinite set in the
 symmetric model. Sections 5–7 explain how the construction does this
 while preserving enough rotations to prevent doubling the witness.
 
-The paper is a research manuscript. It has not undergone external peer
-review. The [Lean proof of the separation](lean/Halving/Separation.lean)
-checks syntactic consistency of ZF with universal halving and failure
-of universal doubling. Its final declaration assumes neither CH nor
-the existence of matching tables. The paper's additional conclusion
-about CH inside the model is separate. See the [paper-to-Lean guide](lean/README.md)
-for the exact statements, their interpretation and build instructions.
+The manuscript has not undergone external peer review. The Lean check
+concerns the formal statements in the linked files. The paper explains
+the separate metamathematical passage from the consistency of ZF.
 
 ## Reading the research workflow
 

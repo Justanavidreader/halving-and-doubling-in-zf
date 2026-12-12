@@ -1,24 +1,29 @@
 # Lean development
 
-**Lean checks the separation asked on MathOverflow.** The endpoint in
-[Separation.lean](Halving/Separation.lean) is
+**The formal proof covers ZF + CH + universal halving + failure of universal
+doubling.** The entry point is [Answer.lean](Halving/Answer.lean).
+Read these declarations in the order most relevant to the question.
 
-```lean
-Halving.Model.separation : OAI.PartitionConsistency.Consistent Halving.separationTheory
-```
+| Theorem | Result |
+| --- | --- |
+| [`Halving.Model.not_provable`](Halving/Answer.lean) | No derivation in ZF of the implication from P to Q, allowing any number of free variables in a derivation |
+| [`Halving.Model.exists_countable_model`](Halving/Answer.lean) | A countable nonempty structure in the language of membership satisfying the full theory |
+| [`Halving.Model.full_consistency`](Halving/CH.lean) | Syntactic consistency of the full theory, including CH |
+| [`Halving.Model.separation`](Halving/Separation.lean) | The separation without the extra CH conclusion |
 
-There are no hypotheses in this signature. Read the definitions of
-[the sentences](Halving/Language.lean),
-[the ZF axiom schemes](OAI/SetTheory/PartitionConsistency/Logic/SetLanguage.lean)
-and [syntactic consistency](OAI/SetTheory/PartitionConsistency/Logic/Proofs.lean).
-The theory is ZF with universal halving and failure of universal doubling.
-The additional CH conclusion in the paper is a separate statement.
+None of these declarations assumes the continuum hypothesis, a model
+of ZF, or a supply of matchings. The short last step is worth checking
+together with the [halving and doubling formulas](Halving/Language.lean),
+[infinitude](Halving/InfinityBasic.lean), [CH](Halving/CHLanguage.lean),
+[ZF axiom schemes](OAI/SetTheory/PartitionConsistency/Logic/SetLanguage.lean)
+and [proof calculus](OAI/SetTheory/PartitionConsistency/Logic/Proofs.lean).
 
-The metatheory here is Lean with its usual axioms. The theorem excludes
-finite derivations of contradiction in the indicated first-order calculus.
-The manuscript separately gives the relative consistency argument from
-the consistency of ZF. In particular the Lean result should not be read as
-a proof in ZF of its own consistency.
+The metatheory is Lean with its usual axioms. The consistency assertion
+excludes a finite derivation of contradiction in the specified first-order
+calculus. The countable structure comes from the formalized completeness
+theorem and carries no claim of external well-foundedness. The paper
+separately explains the relative consistency argument from the consistency
+of ZF. This distinction matters when comparing consistency strengths.
 
 ## Build and check
 
@@ -59,7 +64,8 @@ of the argument to check and the main inputs it uses.
 | §7, Lemma 7, (6)–(7) | [Pair codes](Halving/CodesPairs.lean), [individual certificates](Halving/CodesSeal.lean), [fixed ideal](Halving/CodesRow.lean) | The same rotation must act on both names. A condition can certify the countably many readings used for a particular pair. |
 | §7.1 | [Pointwise selection](Halving/OrbitsEdge.lean), [pairing under forcing](Halving/BooleanPairing.lean), [lifting to names](Halving/ConditionEdges.lean) | The second version uses a well-ordered greedy matching and inserts a remaining point into a countable sequence of edges. It avoids choosing an entire enumeration in advance. |
 | §7.2, (8) | [Collecting edges](Halving/Graph.lean), [condition tests](Halving/ConditionAssembly.lean) | Verify that coverage, uniqueness and covariance of local edges suffice for an actual hereditarily symmetric graph. |
-| §8 | [Model](Halving/Model.lean), [consistency](Halving/Consistency.lean) | [Separation](Halving/Separation.lean) supplies the coverage hypothesis of the consistency theorem and proves both assertions for this product. |
+| §8 | [Model](Halving/Model.lean), [consistency](Halving/Consistency.lean), [separation](Halving/Separation.lean) | The two assertions concern the same system. The final theorem supplies the local coverage input. |
+| §8, CH | [No new reals](Halving/CHReals.lean), [ordinals](Halving/CHOrdinals.lean), [blocks](Halving/CHBlocks.lean), [enumeration](Halving/CHEnumeration.lean), [CH](Halving/CH.lean) | One marker encodes a list of all reals indexed by an ordinal whose proper initial segments are countable. |
 
 ## Following the main proof
 
@@ -89,6 +95,23 @@ requires even finite multiplicity only on the cone being used.
 for proper ideals from [the two copy tests](Halving/CopyCert.lean)
 and the action on old-marker names. [ConditionEdgesTransport](Halving/ConditionEdgesTransport.lean)
 makes the choice commute with relabellings.
+
+## Why the formal version gets CH
+
+The paper starts in a choice ground satisfying CH. The formal construction
+uses diagrams of size at most the ambient continuum and larger label
+pools, keeping the bit positions indexed by the first uncountable ordinal.
+The set of reals is unchanged in the symmetric interpretation. At a single
+fixed label, split the bit positions into disjoint countable blocks. Every
+condition leaves a fresh block for any specified ground real. This yields
+a name for one relation whose sections exhaust the reals.
+
+The first-order CH sentence uses a least inductive set N and an ordinal A
+with every member injectable into N. For each subset of N there is a
+section of the relation indexed by some member of A giving that subset.
+In ZF, Cantor's theorem rules out countable A. The bound on its proper
+initial segments then makes A the first uncountable ordinal. Choosing
+least indices and using Cantor–Bernstein gives the usual CH formulation.
 
 ## Two useful comparisons
 
