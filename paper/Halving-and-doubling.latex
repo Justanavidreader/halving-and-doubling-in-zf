@@ -898,6 +898,21 @@ the inverse. Flipping different bits gives distinct images of
 each point, as is seen by comparing any two maps in the longer
 product. This is impossible on a sufficiently high finite cycle.
 
+\paragraph{The Lean formalization.}
+The accompanying development proves syntactic consistency of
+\(\ZF+\CH+\HP+\neg\DP\) in Lean's metatheory
+(\texttt{Halving.Model.full\_consistency}). The file
+\texttt{Halving/Answer.lean} derives nonprovability of the implication
+and the existence of a countable model. Two differences are useful
+when comparing the proofs. The formalization works directly with
+conditions in Section~\ref{assembly}, deciding codes for individual
+pairs after strengthening. It also runs the diagram construction at
+the size of the ground continuum, without assuming \(\CH\).
+One label then supplies an enumeration of the reals. Divide its
+\(\omega_1\) bit positions into \(\omega_1\) countable blocks.
+Every condition leaves a fresh block on which to write any given
+ground real, and the symmetric extension adds no reals.
+
 \clearpage
 \appendix
 \section{Construction of the diagrams}\label{appendix}
